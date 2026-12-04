@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# محور — AXIS Infrastructure & Engineering Solutions | Muscat, Oman
