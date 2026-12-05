@@ -75,8 +75,8 @@ try{if(localStorage.getItem("axis-lang")==="en"){document.documentElement.lang="
   --grad-gold:linear-gradient(135deg,#ba9c4f,#d2a76b);
   --border:#e5dfcd;
 }
-html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{font-family:'Tajawal','Tajawal Fallback','Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:100px;overflow-x:clip}
+body{font-family:'Tajawal','Tajawal Fallback','Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,svg{max-width:100%}
 h1,h2{font-family:'Tajawal','Tajawal Fallback H','Segoe UI',Tahoma,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
@@ -87,34 +87,34 @@ button{font-family:inherit}
 section{padding-block:clamp(64px,9vw,112px);position:relative}
 
 /* ================== الأزرار ================== */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 26px;border-radius:12px;font-weight:700;font-size:1rem;border:0;cursor:pointer;transition:.25s;line-height:1.4}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 26px;border-radius:12px;font-weight:700;font-size:1rem;border:0;cursor:pointer;transition:color .25s,background-color .25s,border-color .25s,box-shadow .25s,opacity .25s,transform .25s,visibility .25s;line-height:1.4}
 .btn svg{width:18px;height:18px}
 .btn-primary{background:var(--grad);color:#fff;box-shadow:0 4px 12px rgba(20,10,4,.18)}
 .btn-primary:hover{background:var(--primary);transform:translateY(-2px);box-shadow:0 8px 18px rgba(20,10,4,.24)}
 .btn-ghost{background:transparent;border:1.5px solid rgba(247,236,218,.35);color:#f3e9d4}
 .btn-ghost:hover{background:rgba(247,236,218,.1);transform:translateY(-2px)}
-.btn-sm{padding:10px 20px;font-size:.9375rem;border-radius:10px}
+.btn-sm{min-height:44px;padding:10px 20px;font-size:.9375rem;border-radius:10px}
 a:focus-visible,button:focus-visible{outline:3px solid #8d4a22;outline-offset:2px}
 .nav a:focus-visible,.nav button:focus-visible,.hero a:focus-visible,footer a:focus-visible{outline-color:#f0d9a0}
 
 /* ================== الترويسة ================== */
-.nav{position:fixed;inset:0 0 auto 0;z-index:100;background:rgba(42,26,12,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(247,236,218,.1);transition:.3s}
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;background:rgba(42,26,12,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(247,236,218,.1);transition:color .3s,background-color .3s,border-color .3s,box-shadow .3s,opacity .3s,transform .3s,visibility .3s}
 .nav.scrolled{background:rgba(42,26,12,.94);box-shadow:0 6px 24px rgba(20,10,4,.4)}
 .nav-inner{height:88px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{display:flex;align-items:center;gap:10px}
 .logo img{height:58px;width:auto;display:block}
 .nav-brand{display:flex;align-items:center;gap:14px;flex-shrink:0}
-.cert-link{display:flex;line-height:0;opacity:.92;transition:.25s;padding-inline-start:14px;border-inline-start:1px solid rgba(247,236,218,.2)}
+.cert-link{display:flex;line-height:0;opacity:.92;transition:color .25s,background-color .25s,border-color .25s,box-shadow .25s,opacity .25s,transform .25s,visibility .25s;padding-inline-start:14px;border-inline-start:1px solid rgba(247,236,218,.2)}
 .cert-link:hover{opacity:1;transform:translateY(-1px)}
 .cert-link img{height:44px;width:auto;display:block}
 .menu{display:flex;align-items:center;gap:26px}
-.menu a{font-weight:500;font-size:1rem;color:#e3d6bd;position:relative;padding:6px 0;transition:.25s}
-.menu a::after{content:"";position:absolute;bottom:0;inset-inline:0;height:2px;border-radius:3px;background:var(--grad-gold);transform:scaleX(0);transition:.3s}
+.menu a{font-weight:500;font-size:1rem;color:#e3d6bd;position:relative;padding:6px 0;transition:color .25s,background-color .25s,border-color .25s,box-shadow .25s,opacity .25s,transform .25s,visibility .25s}
+.menu a::after{content:"";position:absolute;bottom:0;inset-inline:0;height:2px;border-radius:3px;background:var(--grad-gold);transform:scaleX(0);transition:color .3s,background-color .3s,border-color .3s,box-shadow .3s,opacity .3s,transform .3s,visibility .3s}
 .menu a:hover{color:#fff}
 .menu a:hover::after{transform:scaleX(1)}
 .nav-cta{display:flex;align-items:center;gap:12px}
 .burger{display:none;width:44px;height:44px;border:1px solid rgba(247,236,218,.2);background:rgba(247,236,218,.07);border-radius:12px;cursor:pointer;position:relative}
-.burger span{position:absolute;right:11px;width:22px;height:2.4px;border-radius:2px;background:#f7ecda;transition:.3s}
+.burger span{position:absolute;right:11px;width:22px;height:2.4px;border-radius:2px;background:#f7ecda;transition:color .3s,background-color .3s,border-color .3s,box-shadow .3s,opacity .3s,transform .3s,visibility .3s}
 .burger span:nth-child(1){top:14px}
 .burger span:nth-child(2){top:20.5px}
 .burger span:nth-child(3){top:27px}
@@ -127,8 +127,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #8d4a22;outline-offset:2p
 .hero-wm{position:absolute;inset-inline-end:-60px;top:-30px;height:min(560px,85%);width:auto;opacity:.05;pointer-events:none}
 .hero .container{position:relative;z-index:1}
 .hero-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(28px,4.5vw,64px);align-items:center}
-.badge{display:inline-flex;align-items:center;gap:10px;color:#ecd9b0;font-weight:500;font-size:.875rem;margin-bottom:20px}
-.badge .dot{width:6px;height:6px;border-radius:50%;background:#e8c98a;flex:none}
 .hero h1{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:700;line-height:1.4}
 .hero h1 .grad{color:#e8c98a}
 .hero .lead{color:#cfc2a6;font-size:clamp(1rem,1.5vw,1.12rem);max-width:520px;margin-top:20px}
@@ -141,28 +139,24 @@ a:focus-visible,button:focus-visible{outline:3px solid #8d4a22;outline-offset:2p
 .hero-shot{margin:0;position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(210,167,107,.3);box-shadow:0 30px 60px rgba(15,7,2,.55)}
 .hero-shot img{display:block;width:100%;height:auto}
 .shot-cap{position:absolute;inset-inline:0;bottom:0;padding:48px 20px 16px;background:linear-gradient(180deg,transparent,rgba(30,17,7,.92) 66%);display:flex;flex-direction:column;gap:2px;pointer-events:none}
-.shot-cap .cap-k{color:#e8c98a;font-size:.8125rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .shot-cap .cap-t{color:#f7ecda;font-weight:700;font-size:.9375rem}
 .tagstrip{position:relative;z-index:1;margin-top:clamp(48px,6vw,76px);border-top:1px solid rgba(247,236,218,.12);background:rgba(20,10,4,.35)}
-.tagstrip .container{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 0;padding-block:18px;direction:ltr}
-.tagstrip span{color:#d8c9a6;font-weight:700;font-size:.9375rem;letter-spacing:.04em;display:inline-flex;align-items:center}
-.tagstrip span+span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.8;margin-inline:22px}
+.tagstrip .container{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 44px;padding-block:18px;direction:ltr}
+.tagstrip span{color:#d8c9a6;font-weight:700;font-size:.9375rem;display:inline-flex;align-items:center}
 
 /* ================== عناوين الأقسام ================== */
 .sec-head{max-width:680px}
 .sec-head.center{text-align:center;margin-inline:auto}
-.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--primary);font-weight:700;font-size:.875rem;margin-bottom:12px}
-.kicker::before{content:"";width:26px;height:2px;background:var(--sand)}
+.sec-head h2::before{content:"";display:block;width:26px;height:2px;background:var(--sand);margin-bottom:16px}
+.sec-head.center h2::before{margin-inline:auto}
 .sec-head h2{font-size:clamp(1.65rem,3.4vw,2.35rem);font-weight:700;line-height:1.4}
 .sec-head .sub{color:var(--muted);margin-top:12px;font-size:1rem}
-.dark .kicker{color:#e8c98a}
 
 /* ================== من نحن ================== */
 .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:start;margin-top:44px}
 .about-lead{font-size:clamp(1.08rem,1.7vw,1.25rem);line-height:2;color:var(--ink);font-weight:500}
 .vm-stack{display:grid;gap:16px}
-.vm{background:var(--surface);border:1px solid var(--border);border-inline-start:4px solid var(--sand);border-radius:14px;padding:22px 24px;transition:.3s}
-.vm:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.vm{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;transition:color .3s,background-color .3s,border-color .3s,box-shadow .3s,opacity .3s,transform .3s,visibility .3s}
 .vm b{display:flex;align-items:center;gap:9px;color:var(--primary);font-size:1.125rem;margin-bottom:6px}
 .vm b svg{width:19px;height:19px;flex:none}
 .vm p{color:var(--muted);font-size:1rem;margin:0}
@@ -185,22 +179,17 @@ a:focus-visible,button:focus-visible{outline:3px solid #8d4a22;outline-offset:2p
 
 /* ================== الخدمات ================== */
 .svc-list{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border)}
-.svc{align-content:start;display:grid;grid-template-columns:auto 1fr;gap:6px 20px;padding:30px 8px;border-bottom:1px solid var(--border);transition:.3s;position:relative}
+.svc{align-content:start;display:grid;grid-template-columns:auto 1fr;gap:6px 20px;padding:30px 8px;border-bottom:1px solid var(--border);transition:color .3s,background-color .3s,border-color .3s,box-shadow .3s,opacity .3s,transform .3s,visibility .3s;position:relative}
 .svc:nth-child(odd){padding-inline-end:clamp(16px,3vw,44px)}
 .svc:nth-child(even){padding-inline-start:clamp(16px,3vw,44px);border-inline-start:1px solid var(--border)}
-.svc:hover{background:rgba(110,47,22,.035)}
-.svc-num{font-size:2.25rem;font-weight:700;line-height:1;color:var(--gold);opacity:.75;grid-row:span 3;min-width:54px;transition:.3s}
-.svc:hover .svc-num{color:var(--primary);opacity:1}
+.svc-num{font-size:2.25rem;font-weight:700;line-height:1;color:#a07c3a;grid-row:span 3;min-width:54px;transition:color .3s,background-color .3s,border-color .3s,box-shadow .3s,opacity .3s,transform .3s,visibility .3s}
 .svc h3{font-size:1.125rem;font-weight:700;line-height:1.5}
-.svc-title-en{display:block;font-size:.8125rem;font-weight:700;color:#7d6526;letter-spacing:.06em}
+.svc-title-en{display:block;font-size:.8125rem;font-weight:700;color:#7d6526}
 .svc p{color:var(--muted);font-size:1rem}
 
 /* ================== الأعمال ================== */
 .works-grid{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.work{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px 22px;transition:.3s;position:relative;overflow:hidden}
-.work::after{content:"";position:absolute;inset-inline:0;bottom:0;height:3px;background:var(--grad-gold);transform:scaleX(0);transform-origin:right;transition:.4s}
-.work:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-.work:hover::after{transform:scaleX(1)}
+.work{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px 22px;transition:color .3s,background-color .3s,border-color .3s,box-shadow .3s,opacity .3s,transform .3s,visibility .3s;position:relative;overflow:hidden}
 .work .icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(110,47,22,.08);color:var(--primary);margin-bottom:18px}
 .work .icon svg{width:24px;height:24px}
 .work h3{font-size:1.125rem;font-weight:700}
@@ -216,8 +205,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #8d4a22;outline-offset:2p
 .dark .sec-head h2{color:#fff}
 .dark .sec-head .sub{color:#c2b191}
 .why-grid{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px}
-.why-card{background:rgba(247,236,218,.045);border:1px solid rgba(210,167,107,.16);border-radius:16px;padding:26px 22px;transition:.3s}
-.why-card:hover{background:rgba(247,236,218,.08);transform:translateY(-4px)}
+.why-card{background:rgba(247,236,218,.045);border:1px solid rgba(210,167,107,.16);border-radius:16px;padding:26px 22px;transition:color .3s,background-color .3s,border-color .3s,box-shadow .3s,opacity .3s,transform .3s,visibility .3s}
 .why-card .icon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:rgba(210,167,107,.14);color:#f0dfb8;margin-bottom:16px}
 .why-card .icon svg{width:23px;height:23px}
 .why-card h3{font-size:1.125rem;font-weight:700;margin-bottom:6px;color:#f7ecda}
@@ -227,8 +215,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #8d4a22;outline-offset:2p
 /* ================== تواصل معنا ================== */
 .contact-grid{margin-top:44px;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,44px);align-items:start}
 .info-cards{display:grid;gap:12px}
-.icard{display:flex;gap:15px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;transition:.3s}
-.icard:hover{border-color:rgba(110,47,22,.35);transform:translateY(-2px);box-shadow:var(--shadow)}
+.icard{display:flex;gap:15px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;transition:color .3s,background-color .3s,border-color .3s,box-shadow .3s,opacity .3s,transform .3s,visibility .3s}
 .icard .icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(110,47,22,.08);color:var(--primary);flex:none}
 .icard .icon svg{width:22px;height:22px}
 .icard .icon.wa{color:#1d7a3d;background:rgba(29,122,61,.1)}
@@ -243,7 +230,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #8d4a22;outline-offset:2p
 .f-field{margin-bottom:16px}
 .f-field label{display:block;font-weight:700;font-size:.9375rem;margin-bottom:7px}
 .star{color:#b02a37}
-.f-field input,.f-field select,.f-field textarea{width:100%;padding:13px 15px;border:1.5px solid #e0d8c2;border-radius:12px;font-family:inherit;font-size:1rem;color:var(--ink);background:#fbf9f2;transition:.2s;outline:none}
+.f-field input,.f-field select,.f-field textarea{width:100%;padding:13px 15px;border:1.5px solid #958868;border-radius:12px;font-family:inherit;font-size:1rem;color:var(--ink);background:#fbf9f2;transition:color .2s,background-color .2s,border-color .2s,box-shadow .2s,opacity .2s,transform .2s,visibility .2s;outline:none}
 .f-field input:focus,.f-field select:focus,.f-field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--ring);background:#fff}
 .f-field input.invalid,.f-field textarea.invalid,.f-field select.invalid{border-color:#b02a37;box-shadow:0 0 0 4px rgba(176,42,55,.1)}
 .f-field input::placeholder,.f-field textarea::placeholder{color:#857a62}
@@ -274,10 +261,10 @@ footer{background:var(--dark);color:#d8cbb0;padding-top:72px}
 .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:clamp(28px,4vw,48px);padding-bottom:44px}
 .f-logo img{height:92px;width:auto;display:block}
 .f-about p{color:#b3a284;font-size:.9375rem;margin-top:16px;max-width:380px}
-.f-tag{display:inline-block;margin-top:14px;color:var(--gold);font-weight:700;font-size:.8125rem;letter-spacing:.06em;direction:ltr}
+.f-tag{display:inline-block;margin-top:14px;color:var(--gold);font-weight:700;font-size:.8125rem;direction:ltr}
 .f-col h3{color:#f7ecda;font-size:1.125rem;font-weight:700;margin-bottom:18px}
 .f-links li{margin-bottom:11px}
-.f-links a{color:#b3a284;font-weight:500;display:inline-flex;align-items:center;gap:8px;transition:.25s}
+.f-links a{color:#b3a284;font-weight:500;display:inline-flex;align-items:center;gap:8px;transition:color .25s,background-color .25s,border-color .25s,box-shadow .25s,opacity .25s,transform .25s,visibility .25s}
 .f-links a::before{content:"›";color:var(--gold);font-weight:700}
 .f-links a:hover{color:#fff;transform:translateX(-4px)}
 .f-contact li{display:flex;gap:11px;margin-bottom:14px;color:#b3a284;font-size:.9375rem;align-items:flex-start}
@@ -285,11 +272,11 @@ footer{background:var(--dark);color:#d8cbb0;padding-top:72px}
 .f-contact .ltr-txt{direction:ltr;unicode-bidi:embed}
 .socials{display:flex;gap:10px;margin-top:20px}
 .socials[hidden]{display:none}
-.socials a{width:40px;height:40px;border-radius:12px;background:rgba(247,236,218,.07);border:1px solid rgba(210,167,107,.2);display:grid;place-items:center;color:#d8cbb0;transition:.3s}
+.socials a{width:40px;height:40px;border-radius:12px;background:rgba(247,236,218,.07);border:1px solid rgba(210,167,107,.2);display:grid;place-items:center;color:#d8cbb0;transition:color .3s,background-color .3s,border-color .3s,box-shadow .3s,opacity .3s,transform .3s,visibility .3s}
 .socials a svg{width:18px;height:18px}
 .socials a:hover{background:var(--grad);color:#fff;transform:translateY(-3px);border-color:transparent}
 .f-bottom{border-top:1px solid rgba(247,236,218,.09);padding:20px 0;text-align:center;color:#9d8c6e;font-size:.875rem}
-.to-top{position:fixed;bottom:22px;inset-inline-start:22px;width:46px;height:46px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px rgba(20,10,4,.24);opacity:0;visibility:hidden;transform:translateY(12px);transition:.3s;z-index:90;cursor:pointer;border:0}
+.to-top{position:fixed;bottom:22px;inset-inline-start:22px;width:46px;height:46px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px rgba(20,10,4,.24);opacity:0;visibility:hidden;transform:translateY(12px);transition:color .3s,background-color .3s,border-color .3s,box-shadow .3s,opacity .3s,transform .3s,visibility .3s;z-index:90;cursor:pointer;border:0}
 .to-top.show{opacity:1;visibility:visible;transform:none}
 .to-top svg{width:20px;height:20px}
 
@@ -298,18 +285,17 @@ footer{background:var(--dark);color:#d8cbb0;padding-top:72px}
 .js .reveal.in{opacity:1;transform:none}
 
 /* زر اللغة + اتجاه LTR */
-.lang-btn{width:46px;height:40px;border-radius:12px;border:1px solid rgba(210,167,107,.4);background:rgba(210,167,107,.12);color:#ecd9b0;font-weight:700;font-size:.875rem;cursor:pointer;transition:.25s;font-family:inherit;flex:none}
+.lang-btn{width:46px;height:44px;border-radius:12px;border:1px solid rgba(210,167,107,.4);background:rgba(210,167,107,.12);color:#ecd9b0;font-weight:700;font-size:.875rem;cursor:pointer;transition:color .25s,background-color .25s,border-color .25s,box-shadow .25s,opacity .25s,transform .25s,visibility .25s;font-family:inherit;flex:none}
 .lang-btn:hover{background:rgba(210,167,107,.24);color:#fff;transform:translateY(-1px)}
 html[dir="ltr"] .f-links a:hover{transform:translateX(4px)}
 html[dir="ltr"] .ltr::placeholder{direction:ltr;text-align:left}
-html[dir="ltr"] .work::after{transform-origin:left}
 
 /* ================== الجوال ================== */
 @media (max-width:1020px){
   .works-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:920px){
-  .menu{position:fixed;top:88px;inset-inline:0;background:rgba(42,26,12,.97);backdrop-filter:blur(16px);flex-direction:column;align-items:stretch;padding:14px 6% 26px;gap:2px;transform:translateY(-14px);opacity:0;visibility:hidden;transition:.3s;border-bottom:1px solid rgba(247,236,218,.09)}
+  .menu{position:fixed;top:88px;inset-inline:0;background:rgba(42,26,12,.97);backdrop-filter:blur(16px);flex-direction:column;align-items:stretch;padding:14px 6% 26px;gap:2px;transform:translateY(-14px);opacity:0;visibility:hidden;transition:color .3s,background-color .3s,border-color .3s,box-shadow .3s,opacity .3s,transform .3s,visibility .3s;border-bottom:1px solid rgba(247,236,218,.09)}
   .menu.open{transform:none;opacity:1;visibility:visible}
   .menu a{padding:13px 4px;font-size:1.125rem;color:#f0e6cf;border-bottom:1px solid rgba(247,236,218,.07);width:100%}
   .menu a::after{display:none}
@@ -343,7 +329,6 @@ html[dir="ltr"] .work::after{transform-origin:left}
   .fact{padding-inline-end:16px;margin-inline-end:16px}
   .fact b{font-size:1.125rem}
   .tagstrip span{font-size:.8125rem}
-  .tagstrip span+span::before{margin-inline:12px}
   .ceo-panel{grid-template-columns:1fr;gap:20px;padding:24px 20px;text-align:start}
   .ceo-photo{max-width:150px;margin-inline:auto}
   .ceo-quote p{font-size:1rem;line-height:1.95}
@@ -392,31 +377,21 @@ html[dir="ltr"] .work::after{transform-origin:left}
 .menu a[aria-current="true"]::after{transform:scaleX(1)}
 
 /* الخدمات: خط جانبي بلون الهوية */
-.svc::before{content:"";position:absolute;inset-block:22px;inset-inline-start:0;width:3px;border-radius:3px;background:var(--grad-gold);transform:scaleY(0);transition:transform .25s var(--ease-out)}
-.svc:nth-child(even)::before{inset-inline-start:-1px}
 
 /* مجالات الأعمال والقطاعات */
-.work .icon{transition:background-color .25s ease,color .25s ease,transform .25s var(--ease-out)}
-.sector{transition:border-color .2s ease,transform .2s var(--ease-out)}
 
 /* بطاقات المعدات: خط ذهبي علوي */
 .why-card{position:relative;overflow:hidden}
-.why-card::before{content:"";position:absolute;inset-inline:0;top:0;height:2px;background:var(--grad-gold);opacity:0;transition:opacity .25s ease}
 
 /* حقول النموذج */
 .f-field input,.f-field select,.f-field textarea{transition:border-color .15s ease,box-shadow .2s var(--ease-out),background-color .15s ease}
 
 @media (hover:hover) and (pointer:fine){
-  .svc:hover::before{transform:scaleY(1)}
-  .work:hover .icon{background:var(--grad);color:#fff;transform:scale(1.06)}
-  .sector:hover{border-color:var(--sand);transform:translateY(-2px)}
-  .why-card:hover{border-color:rgba(210,167,107,.4)}
-  .why-card:hover::before{opacity:1}
-  .f-field input:hover,.f-field select:hover,.f-field textarea:hover{border-color:#c9bd9c}
+  .f-field input:hover,.f-field select:hover,.f-field textarea:hover{border-color:#6f6248}
 }
 /* على اللمس: لا تبقى البطاقات مرفوعة بعد النقر */
 @media (hover:none){
-  .btn-primary:hover,.btn-ghost:hover,.vm:hover,.work:hover,.why-card:hover,.icard:hover{transform:none}
+  .btn-primary:hover,.btn-ghost:hover{transform:none}
 }
 
 /* زر واتساب العائم */
@@ -457,6 +432,12 @@ html[dir="ltr"] .work::after{transform-origin:left}
 html:not(.js) .jack{display:none}
 /* الطباعة: إظهار كل الأقسام */
 @media print{.js .reveal{opacity:1!important;transform:none!important;transition:none!important}.nav,.wa-float,.to-top{display:none!important}}
+
+/* أيقونات مباشرة بلا مربع خلفها */
+.work .icon,.why-card .icon{width:auto;height:auto;display:block;justify-items:normal;background:none;margin-bottom:16px}
+.work .icon svg,.why-card .icon svg{width:30px;height:30px;display:block}
+.icard .icon,.icard .icon.wa{width:28px;height:28px;background:none}
+@media (max-width:560px){.tagstrip .container{column-gap:32px}}
 </style>
 </head>
 <body>
@@ -503,12 +484,11 @@ html:not(.js) .jack{display:none}
   <div class="container">
     <div class="hero-grid">
       <div class="hero-text">
-        <span class="badge"><span class="dot"></span><span data-ar="شركة عُمانية — تقنيات الحفر بدون خنادق (Trenchless)" data-en="Omani Company — Trenchless Technology">شركة عُمانية — تقنيات الحفر بدون خنادق (Trenchless)</span></span>
         <h1 data-ar='حلول هندسية متقدمة للبنية التحتية <span class="grad">بدون تعطيل الطرق والخدمات</span>' data-en='Advanced Engineering Solutions for Underground Infrastructure <span class="grad">Without Disrupting Roads &amp; Services</span>'>حلول هندسية متقدمة للبنية التحتية <span class="grad">بدون تعطيل الطرق والخدمات</span></h1>
-        <p class="lead" data-ar="«محور» شركة متخصصة في أعمال الدفع النفقي والحفر الأفقي وتركيب خطوط الخدمات تحت الطرق والمنشآت، باستخدام حلول آمنة ودقيقة واقتصادية." data-en="AXIS specializes in pipe jacking, horizontal drilling, and installing service lines beneath roads and structures — with safe, precise, and economical solutions.">«محور» شركة متخصصة في أعمال الدفع النفقي والحفر الأفقي وتركيب خطوط الخدمات تحت الطرق والمنشآت، باستخدام حلول آمنة ودقيقة واقتصادية.</p>
+        <p class="lead" data-ar="«محور» شركة عُمانية متخصصة في أعمال الدفع النفقي والحفر الأفقي وتركيب خطوط الخدمات تحت الطرق والمنشآت، باستخدام حلول آمنة ودقيقة واقتصادية." data-en="AXIS is an Omani company specializing in pipe jacking, horizontal drilling, and installing service lines beneath roads and structures, with safe, precise, and economical solutions.">«محور» شركة عُمانية متخصصة في أعمال الدفع النفقي والحفر الأفقي وتركيب خطوط الخدمات تحت الطرق والمنشآت، باستخدام حلول آمنة ودقيقة واقتصادية.</p>
         <div class="hero-btns">
           <a href="#contact" class="btn btn-primary"><span data-ar="اطلب عرض سعر" data-en="Request a Quote">اطلب عرض سعر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
           </a>
           <a href="#services" class="btn btn-ghost" data-ar="استعرض الخدمات" data-en="Explore Our Services">استعرض الخدمات</a>
         </div>
@@ -521,7 +501,6 @@ html:not(.js) .jack{display:none}
       <figure class="hero-shot">
         <img src="/assets/hero.webp" width="1000" height="545" fetchpriority="high" decoding="async" data-en-alt="Pipe jacking operation beneath a road" alt="عملية الدفع النفقي للأنابيب تحت الطريق — منظومة محور للمشاريع تحت الأرض">
         <figcaption class="shot-cap">
-          <span class="cap-k">Pipe Jacking • Trenchless</span>
           <span class="cap-t" data-ar="منظومة الدفع النفقي تحت الطرق والمنشآت" data-en="Pipe Jacking System Beneath Roads &amp; Structures">منظومة الدفع النفقي تحت الطرق والمنشآت</span>
         </figcaption>
       </figure>
@@ -534,27 +513,26 @@ html:not(.js) .jack{display:none}
 <section id="about">
   <div class="container">
     <div class="sec-head reveal">
-      <span class="kicker" data-ar="من نحن" data-en="About Us">من نحن</span>
       <h2 data-ar="محور للبنية التحتية والحلول الهندسية" data-en="AXIS Infrastructure &amp; Engineering Solutions">محور للبنية التحتية والحلول الهندسية</h2>
     </div>
     <div class="about-grid">
       <div class="about-text reveal">
-        <p class="about-lead" data-ar="«محور» شركة عُمانية متخصصة في تنفيذ حلول البنية التحتية تحت الأرض، مع التركيز على تقنيات الحفر بدون خنادق — الدفع النفقي للأنابيب (Pipe Jacking) والحفر الأفقي الموجه (HDD) والميكروتنلينغ — لخدمة مشاريع المياه والصرف الصحي والكهرباء والاتصالات والطرق." data-en="AXIS is an Omani company specialized in delivering underground infrastructure solutions, focused on trenchless techniques — Pipe Jacking, Horizontal Directional Drilling (HDD), and Microtunneling — serving water, sewerage, electricity, telecommunications, and road projects.">«محور» شركة عُمانية متخصصة في تنفيذ حلول البنية التحتية تحت الأرض، مع التركيز على تقنيات الحفر بدون خنادق — الدفع النفقي للأنابيب (Pipe Jacking) والحفر الأفقي الموجه (HDD) والميكروتنلينغ — لخدمة مشاريع المياه والصرف الصحي والكهرباء والاتصالات والطرق.</p>
+        <p class="about-lead" data-ar="«محور» شركة عُمانية متخصصة في تنفيذ حلول البنية التحتية تحت الأرض، مع التركيز على تقنيات الحفر بدون خنادق: الدفع النفقي للأنابيب (Pipe Jacking) والحفر الأفقي الموجه (HDD) والميكروتنلينغ، لخدمة مشاريع المياه والصرف الصحي والكهرباء والاتصالات والطرق." data-en="AXIS is an Omani company specialized in delivering underground infrastructure solutions, focused on trenchless techniques, Pipe Jacking, Horizontal Directional Drilling (HDD), and Microtunneling, serving water, sewerage, electricity, telecommunications, and road projects.">«محور» شركة عُمانية متخصصة في تنفيذ حلول البنية التحتية تحت الأرض، مع التركيز على تقنيات الحفر بدون خنادق: الدفع النفقي للأنابيب (Pipe Jacking) والحفر الأفقي الموجه (HDD) والميكروتنلينغ، لخدمة مشاريع المياه والصرف الصحي والكهرباء والاتصالات والطرق.</p>
         <div class="sectors">
-          <span class="sector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg><span data-ar="شبكات المياه" data-en="Water Networks">شبكات المياه</span></span>
-          <span class="sector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c.6-.5 1.2-1 2.5-1 2.5 0 2.5 2 5 2s2.5-2 5-2c1.3 0 1.9.5 2.5 1"/><path d="M2 17c.6-.5 1.2-1 2.5-1 2.5 0 2.5 2 5 2s2.5-2 5-2c1.3 0 1.9.5 2.5 1"/><path d="M2 7c.6-.5 1.2-1 2.5-1 2.5 0 2.5 2 5 2s2.5-2 5-2c1.3 0 1.9.5 2.5 1"/></svg><span data-ar="شبكات الصرف الصحي" data-en="Sewerage Lines">شبكات الصرف الصحي</span></span>
-          <span class="sector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-ar="الأنفاق الكهربائية" data-en="Electrical Ducts">الأنفاق الكهربائية</span></span>
-          <span class="sector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 20 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span data-ar="خطوط الاتصالات" data-en="Telecommunication Lines">خطوط الاتصالات</span></span>
-          <span class="sector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg><span data-ar="عبور الطرق" data-en="Road Crossings">عبور الطرق</span></span>
+          <span class="sector"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg><span data-ar="شبكات المياه" data-en="Water Networks">شبكات المياه</span></span>
+          <span class="sector"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c.6-.5 1.2-1 2.5-1 2.5 0 2.5 2 5 2s2.5-2 5-2c1.3 0 1.9.5 2.5 1"/><path d="M2 17c.6-.5 1.2-1 2.5-1 2.5 0 2.5 2 5 2s2.5-2 5-2c1.3 0 1.9.5 2.5 1"/><path d="M2 7c.6-.5 1.2-1 2.5-1 2.5 0 2.5 2 5 2s2.5-2 5-2c1.3 0 1.9.5 2.5 1"/></svg><span data-ar="شبكات الصرف الصحي" data-en="Sewerage Lines">شبكات الصرف الصحي</span></span>
+          <span class="sector"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-ar="الأنفاق الكهربائية" data-en="Electrical Ducts">الأنفاق الكهربائية</span></span>
+          <span class="sector"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 20 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span data-ar="خطوط الاتصالات" data-en="Telecommunication Lines">خطوط الاتصالات</span></span>
+          <span class="sector"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg><span data-ar="عبور الطرق" data-en="Road Crossings">عبور الطرق</span></span>
         </div>
       </div>
       <div class="vm-stack">
         <div class="vm reveal">
-          <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span data-ar="رؤيتنا" data-en="Our Vision">رؤيتنا</span></b>
+          <b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span data-ar="رؤيتنا" data-en="Our Vision">رؤيتنا</span></b>
           <p data-ar="أن نكون الخيار المفضل في سلطنة عُمان والخليج لمشاريع الدفع النفقي والحفر الأفقي وتقنيات البنية التحتية المتقدمة." data-en="To be the preferred choice in the Sultanate of Oman and the Gulf for pipe jacking, horizontal drilling, and advanced infrastructure technologies.">أن نكون الخيار المفضل في سلطنة عُمان والخليج لمشاريع الدفع النفقي والحفر الأفقي وتقنيات البنية التحتية المتقدمة.</p>
         </div>
         <div class="vm reveal">
-          <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span data-ar="رسالتنا" data-en="Our Mission">رسالتنا</span></b>
+          <b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span data-ar="رسالتنا" data-en="Our Mission">رسالتنا</span></b>
           <p data-ar="تنفيذ مشاريع آمنة وفعالة تقلل التأثير على الطرق والمرافق العامة وتحقق أعلى معايير الجودة." data-en="Delivering safe and efficient projects that minimize the impact on roads and public utilities, and achieve the highest quality standards.">تنفيذ مشاريع آمنة وفعالة تقلل التأثير على الطرق والمرافق العامة وتحقق أعلى معايير الجودة.</p>
         </div>
       </div>
@@ -586,7 +564,6 @@ html:not(.js) .jack{display:none}
 <section id="services" style="background:var(--surface);border-block:1px solid var(--border)">
   <div class="container">
     <div class="sec-head reveal">
-      <span class="kicker" data-ar="خدماتنا" data-en="Our Services">خدماتنا</span>
       <h2 data-ar="حلول متكاملة للمشاريع تحت الأرض" data-en="Integrated Solutions for Underground Projects">حلول متكاملة للمشاريع تحت الأرض</h2>
     </div>
     <!-- رسم الدفع النفقي التفاعلي: assets/jacking.js -->
@@ -602,7 +579,7 @@ html:not(.js) .jack{display:none}
         <span class="svc-num">01</span>
         <h3 data-ar="الدفع النفقي للأنابيب" data-en="Pipe Jacking">الدفع النفقي للأنابيب</h3>
         <span class="svc-title-en" data-ar="Pipe Jacking" data-en="">Pipe Jacking</span>
-        <p data-ar="تركيب أنابيب الحماية والعبارات وخطوط نقل المياه الرئيسية تحت الطرق والمنشآت — بأنظمة دفع هيدروليكية متخصصة وتوجيه مساحي دقيق، دون الحاجة لفتح مسارات سطحية واسعة." data-en="Installing protective pipes, culverts, and main water transfer lines beneath roads and structures — using specialized hydraulic jacking systems and precise survey guidance, without wide surface excavation.">تركيب أنابيب الحماية والعبارات وخطوط نقل المياه الرئيسية تحت الطرق والمنشآت — بأنظمة دفع هيدروليكية متخصصة وتوجيه مساحي دقيق، دون الحاجة لفتح مسارات سطحية واسعة.</p>
+        <p data-ar="تركيب أنابيب الحماية والعبارات وخطوط نقل المياه الرئيسية تحت الطرق والمنشآت، بأنظمة دفع هيدروليكية متخصصة وتوجيه مساحي دقيق، دون الحاجة لفتح مسارات سطحية واسعة." data-en="Installing protective pipes, culverts, and main water transfer lines beneath roads and structures, using specialized hydraulic jacking systems and precise survey guidance, without wide surface excavation.">تركيب أنابيب الحماية والعبارات وخطوط نقل المياه الرئيسية تحت الطرق والمنشآت، بأنظمة دفع هيدروليكية متخصصة وتوجيه مساحي دقيق، دون الحاجة لفتح مسارات سطحية واسعة.</p>
       </article>
       <article class="svc">
         <span class="svc-num">02</span>
@@ -613,7 +590,7 @@ html:not(.js) .jack{display:none}
       <article class="svc">
         <span class="svc-num">03</span>
         <h3 data-ar="الحفر الأفقي الموجه" data-en="Horizontal Directional Drilling">الحفر الأفقي الموجه</h3>
-        <span class="svc-title-en" data-ar="Horizontal Directional Drilling — HDD" data-en="">Horizontal Directional Drilling — HDD</span>
+        <span class="svc-title-en" data-ar="Horizontal Directional Drilling (HDD)" data-en="">Horizontal Directional Drilling (HDD)</span>
         <p data-ar="تمديد خطوط الخدمات والكابلات والأنابيب باستخدام الحفر الأفقي الموجه." data-en="Laying service lines, cables, and pipes using horizontal directional drilling.">تمديد خطوط الخدمات والكابلات والأنابيب باستخدام الحفر الأفقي الموجه.</p>
       </article>
       <article class="svc">
@@ -625,7 +602,7 @@ html:not(.js) .jack{display:none}
       <article class="svc">
         <span class="svc-num">05</span>
         <h3 data-ar="أنابيب الحماية الفولاذية" data-en="Steel Casing Pipes">أنابيب الحماية الفولاذية</h3>
-        <span class="svc-title-en" data-ar="Steel Casing Pipes — MS Casing" data-en="">Steel Casing Pipes — MS Casing</span>
+        <span class="svc-title-en" data-ar="Steel Casing Pipes (MS Casing)" data-en="">Steel Casing Pipes (MS Casing)</span>
         <p data-ar="توريد وتركيب أنابيب MS Casing بمقاسات وسماكات مختلفة حسب متطلبات المشروع." data-en="Supply and installation of MS Casing pipes in various diameters and wall thicknesses as per project requirements.">توريد وتركيب أنابيب MS Casing بمقاسات وسماكات مختلفة حسب متطلبات المشروع.</p>
       </article>
       <article class="svc">
@@ -642,32 +619,31 @@ html:not(.js) .jack{display:none}
 <section id="projects">
   <div class="container">
     <div class="sec-head center reveal">
-      <span class="kicker" data-ar="أعمالنا" data-en="Our Projects">أعمالنا</span>
       <h2 data-ar="مجالات الأعمال والمشاريع" data-en="Areas of Work &amp; Projects">مجالات الأعمال والمشاريع</h2>
       <p class="sub" data-ar="نخدم مشاريع البنية التحتية في أربعة مجالات رئيسية." data-en="We serve infrastructure projects across four main areas.">نخدم مشاريع البنية التحتية في أربعة مجالات رئيسية.</p>
     </div>
     <div class="works-grid" data-stagger>
       <div class="work">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></div>
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></div>
         <h3 data-ar="شبكات المياه" data-en="Water Networks">شبكات المياه</h3><small data-ar="Water Networks" data-en="">Water Networks</small>
       </div>
       <div class="work">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c.6-.5 1.2-1 2.5-1 2.5 0 2.5 2 5 2s2.5-2 5-2c1.3 0 1.9.5 2.5 1"/><path d="M2 17c.6-.5 1.2-1 2.5-1 2.5 0 2.5 2 5 2s2.5-2 5-2c1.3 0 1.9.5 2.5 1"/><path d="M2 7c.6-.5 1.2-1 2.5-1 2.5 0 2.5 2 5 2s2.5-2 5-2c1.3 0 1.9.5 2.5 1"/></svg></div>
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c.6-.5 1.2-1 2.5-1 2.5 0 2.5 2 5 2s2.5-2 5-2c1.3 0 1.9.5 2.5 1"/><path d="M2 17c.6-.5 1.2-1 2.5-1 2.5 0 2.5 2 5 2s2.5-2 5-2c1.3 0 1.9.5 2.5 1"/><path d="M2 7c.6-.5 1.2-1 2.5-1 2.5 0 2.5 2 5 2s2.5-2 5-2c1.3 0 1.9.5 2.5 1"/></svg></div>
         <h3 data-ar="شبكات الصرف الصحي" data-en="Sewerage Lines">شبكات الصرف الصحي</h3><small data-ar="Sewerage Lines" data-en="">Sewerage Lines</small>
       </div>
       <div class="work">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
         <h3 data-ar="الأنفاق الكهربائية" data-en="Electrical Ducts">الأنفاق الكهربائية</h3><small data-ar="Electrical Ducts" data-en="">Electrical Ducts</small>
       </div>
       <div class="work">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></div>
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></div>
         <h3 data-ar="عبور الطرق" data-en="Road Crossings">عبور الطرق</h3><small data-ar="Road Crossings" data-en="">Road Crossings</small>
       </div>
     </div>
     <div class="works-note reveal">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
       <div>
-        <b data-ar="معرض المشاريع — قريباً" data-en="Project Gallery — Coming Soon">معرض المشاريع — قريباً</b>
+        <b data-ar="معرض المشاريع قريباً" data-en="Project Gallery Coming Soon">معرض المشاريع قريباً</b>
         <p data-ar="سنعرض هنا مشاريع صلالة ومرباط وعبور الطرق وتمديدات الخدمات، بصور قبل وأثناء وبعد التنفيذ." data-en="Projects in Salalah and Mirbat, road crossings, and service installations will be showcased here, with before / during / after photos.">سنعرض هنا مشاريع صلالة ومرباط وعبور الطرق وتمديدات الخدمات، بصور قبل وأثناء وبعد التنفيذ.</p>
       </div>
     </div>
@@ -678,31 +654,30 @@ html:not(.js) .jack{display:none}
 <section class="dark" id="why">
   <div class="container">
     <div class="sec-head center reveal">
-      <span class="kicker" data-ar="المعدات والسلامة" data-en="Equipment &amp; Safety">المعدات والسلامة</span>
       <h2 data-ar="معدات متخصصة ومنهجية تنفيذ آمنة" data-en="Specialized Equipment &amp; a Safe Execution Methodology">معدات متخصصة ومنهجية تنفيذ آمنة</h2>
       <p class="sub" data-ar="تعتمد «محور» على أنظمة الدفع الهيدروليكية ومعدات مخصصة لأعمال الدفع النفقي، مع خطط HSE ومنهجيات عمل واضحة لضمان جودة التنفيذ وتقليل المخاطر في الموقع." data-en="AXIS relies on hydraulic jacking systems and purpose-built pipe jacking equipment, with clear HSE plans and work methodologies to ensure execution quality and reduce on-site risks.">تعتمد «محور» على أنظمة الدفع الهيدروليكية ومعدات مخصصة لأعمال الدفع النفقي، مع خطط HSE ومنهجيات عمل واضحة لضمان جودة التنفيذ وتقليل المخاطر في الموقع.</p>
     </div>
     <div class="why-grid" data-stagger>
       <div class="why-card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 8 22 12 18 16"/><polyline points="6 8 2 12 6 16"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div>
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 8 22 12 18 16"/><polyline points="6 8 2 12 6 16"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div>
         <h3 data-ar="أنظمة الدفع الهيدروليكية" data-en="Hydraulic Power Packs &amp; Jacking Cylinders">أنظمة الدفع الهيدروليكية</h3>
         <span class="svc-title-en" data-ar="Hydraulic Power Packs &amp; Jacking Cylinders" data-en="">Hydraulic Power Packs &amp; Jacking Cylinders</span>
         <p data-ar="معدات دفع هيدروليكية مخصصة لأعمال دفع أنابيب الحماية بدقة وتحكم." data-en="Purpose-built hydraulic jacking equipment for precise control during pipe installation.">معدات دفع هيدروليكية مخصصة لأعمال دفع أنابيب الحماية بدقة وتحكم.</p>
       </div>
       <div class="why-card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
         <h3 data-ar="التحكم المساحي والمحاذاة" data-en="Survey &amp; Alignment Control">التحكم المساحي والمحاذاة</h3>
         <span class="svc-title-en" data-ar="Survey &amp; Alignment Control" data-en="">Survey &amp; Alignment Control</span>
         <p data-ar="مراقبة مستمرة لمسار الحفر والمناسيب لضمان دقة التنفيذ." data-en="Continuous monitoring of the drilling path and levels to ensure precise execution.">مراقبة مستمرة لمسار الحفر والمناسيب لضمان دقة التنفيذ.</p>
       </div>
       <div class="why-card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
         <h3 data-ar="تقييم المخاطر ومنهجيات العمل" data-en="Risk Assessment &amp; Method Statements">تقييم المخاطر ومنهجيات العمل</h3>
         <span class="svc-title-en" data-ar="Risk Assessment &amp; Method Statements" data-en="">Risk Assessment &amp; Method Statements</span>
         <p data-ar="خطط HSE ووثائق منهجية واضحة قبل بدء كل عمل ميداني." data-en="Clear HSE plans and methodology documents before every field activity.">خطط HSE ووثائق منهجية واضحة قبل بدء كل عمل ميداني.</p>
       </div>
       <div class="why-card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></div>
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></div>
         <h3 data-ar="التقارير اليومية للموقع" data-en="Daily Progress &amp; Site Reporting">التقارير اليومية للموقع</h3>
         <span class="svc-title-en" data-ar="Daily Progress &amp; Site Reporting" data-en="">Daily Progress &amp; Site Reporting</span>
         <p data-ar="متابعة وتوثيق يومي لتقدم الأعمال حتى التسليم." data-en="Daily follow-up and documentation of work progress until handover.">متابعة وتوثيق يومي لتقدم الأعمال حتى التسليم.</p>
@@ -715,27 +690,26 @@ html:not(.js) .jack{display:none}
 <section id="contact">
   <div class="container">
     <div class="sec-head reveal">
-      <span class="kicker" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</span>
       <h2 data-ar="ابدأ مشروعك مع محور" data-en="Start Your Project with AXIS">ابدأ مشروعك مع محور</h2>
       <p class="sub" data-ar="أرسل تفاصيل المشروع وسنقوم بدراسة المتطلبات الفنية وتقديم الحل المناسب." data-en="Send us your project details and we will study the technical requirements and propose the suitable solution.">أرسل تفاصيل المشروع وسنقوم بدراسة المتطلبات الفنية وتقديم الحل المناسب.</p>
     </div>
     <div class="contact-grid">
       <div class="info-cards" data-stagger>
         <div class="icard">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.4 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg></div>
+          <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.4 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg></div>
           <div><b data-ar="الهاتف" data-en="Phone">الهاتف</b><a href="tel:+96898833765" class="txt">+968 9883 3765</a></div>
         </div>
         <div class="icard">
-          <div class="icon wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="icon wa"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
           <div><b data-ar="واتساب" data-en="WhatsApp">واتساب</b><a href="https://wa.me/96898833765" class="txt" target="_blank" rel="noopener"><span data-ar="مراسلة فورية عبر واتساب" data-en="Instant messaging via WhatsApp">مراسلة فورية عبر واتساب</span></a></div>
         </div>
         <div class="icard">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></div>
+          <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></div>
           <div><b data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</b><a href="mailto:mohammed@axisinfraengg.com" class="txt">mohammed@axisinfraengg.com</a></div>
         </div>
         <div class="icard">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-          <div><b data-ar="المقر الرئيسي" data-en="Head Office">المقر الرئيسي</b><span class="txt" data-ar="سلطنة عُمان — مسقط" data-en="Muscat, Sultanate of Oman">سلطنة عُمان — مسقط</span></div>
+          <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><b data-ar="المقر الرئيسي" data-en="Head Office">المقر الرئيسي</b><span class="txt" data-ar="مسقط، سلطنة عُمان" data-en="Muscat, Sultanate of Oman">مسقط، سلطنة عُمان</span></div>
         </div>
         <div class="quick-actions">
           <a href="tel:+96898833765" class="btn btn-primary btn-sm" data-ar="اتصل الآن" data-en="Call Now">اتصل الآن</a>
@@ -779,12 +753,12 @@ html:not(.js) .jack{display:none}
           </div>
           <button type="submit" class="btn btn-primary submit" id="submitBtn">
             <span class="spin" aria-hidden="true"></span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
             <span data-ar="إرسال الطلب" data-en="Send Request">إرسال الطلب</span>
           </button>
           <div class="status" id="formStatus" role="alert"></div>
           <p class="privacy">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <span data-ar="بياناتك سرية ولن تُستخدم إلا للتواصل معك." data-en="Your data is confidential and will only be used to contact you.">بياناتك سرية ولن تُستخدم إلا للتواصل معك.</span>
           </p>
         </form>
@@ -802,13 +776,13 @@ html:not(.js) .jack{display:none}
         <a class="f-logo" href="#home" data-en-aria-label="AXIS — Home" aria-label="محور AXIS — الرئيسية">
           <img src="/assets/logo-footer.webp" width="364" height="210" loading="lazy" decoding="async" data-en-alt="AXIS Infrastructure &amp; Engineering Solutions logo" alt="شعار محور — AXIS لحلول البنية التحتية والحلول الهندسية">
         </a>
-        <p data-ar="شركة عُمانية متخصصة في تنفيذ حلول البنية التحتية تحت الأرض بتقنيات الدفع النفقي والحفر الأفقي والميكروتنلينغ — لمشاريع المياه والصرف الصحي والكهرباء والاتصالات والطرق." data-en="An Omani company specialized in underground infrastructure solutions using pipe jacking, horizontal drilling, and microtunneling — serving water, sewerage, electricity, telecommunications, and road projects.">شركة عُمانية متخصصة في تنفيذ حلول البنية التحتية تحت الأرض بتقنيات الدفع النفقي والحفر الأفقي والميكروتنلينغ — لمشاريع المياه والصرف الصحي والكهرباء والاتصالات والطرق.</p>
-        <span class="f-tag">Pipe Jacking • HDD • Microtunneling</span>
+        <p data-ar="شركة عُمانية متخصصة في تنفيذ حلول البنية التحتية تحت الأرض بتقنيات الدفع النفقي والحفر الأفقي والميكروتنلينغ، لمشاريع المياه والصرف الصحي والكهرباء والاتصالات والطرق." data-en="An Omani company specialized in underground infrastructure solutions using pipe jacking, horizontal drilling, and microtunneling, serving water, sewerage, electricity, telecommunications, and road projects.">شركة عُمانية متخصصة في تنفيذ حلول البنية التحتية تحت الأرض بتقنيات الدفع النفقي والحفر الأفقي والميكروتنلينغ، لمشاريع المياه والصرف الصحي والكهرباء والاتصالات والطرق.</p>
+        <span class="f-tag">Pipe Jacking, HDD, Microtunneling</span>
         <!-- ✏️ أيقونات السوشيال مخفية مؤقتًا: ضع الروابط الحقيقية بدل "#" ثم احذف كلمة hidden -->
         <div class="socials" hidden>
-          <a href="#" data-en-aria-label="Twitter / X" aria-label="تويتر / X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
-          <a href="#" data-en-aria-label="Instagram" aria-label="إنستغرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
-          <a href="#" data-en-aria-label="LinkedIn" aria-label="لينكدإن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" data-en-aria-label="Twitter / X" aria-label="تويتر / X"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+          <a href="#" data-en-aria-label="Instagram" aria-label="إنستغرام"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+          <a href="#" data-en-aria-label="LinkedIn" aria-label="لينكدإن"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
         </div>
       </div>
       <div class="f-col">
@@ -824,14 +798,14 @@ html:not(.js) .jack{display:none}
       <div class="f-col">
         <h3 data-ar="معلومات التواصل" data-en="Contact Information">معلومات التواصل</h3>
         <ul class="f-contact">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.4 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg><span class="ltr-txt">+968 9883 3765</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg><span class="ltr-txt">mohammed@axisinfraengg.com</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-ar="سلطنة عُمان — مسقط" data-en="Muscat, Sultanate of Oman">سلطنة عُمان — مسقط</span></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.4 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg><span class="ltr-txt">+968 9883 3765</span></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg><span class="ltr-txt">mohammed@axisinfraengg.com</span></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-ar="مسقط، سلطنة عُمان" data-en="Muscat, Sultanate of Oman">مسقط، سلطنة عُمان</span></li>
         </ul>
       </div>
     </div>
   </div>
-  <div class="f-bottom">© <span id="year">2026</span> <span data-ar="محور — AXIS، جميع الحقوق محفوظة" data-en="AXIS Infrastructure &amp; Engineering Solutions | All Rights Reserved">محور — AXIS، جميع الحقوق محفوظة</span></div>
+  <div class="f-bottom">© <span id="year">2026</span> <span data-ar="محور AXIS، جميع الحقوق محفوظة" data-en="AXIS Infrastructure &amp; Engineering Solutions | All Rights Reserved">محور AXIS، جميع الحقوق محفوظة</span></div>
 </footer>
 
 <a class="wa-float" id="waFloat" href="https://wa.me/96898833765" target="_blank" rel="noopener" aria-label="مراسلة واتساب / WhatsApp Us">
@@ -839,11 +813,11 @@ html:not(.js) .jack{display:none}
 </a>
 
 <button class="to-top" id="toTop" data-en-aria-label="Back to top" aria-label="العودة إلى الأعلى">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
 </button>
 
 <noscript>
-  <p style="text-align:center;padding:14px;background:#fdf3f0;color:#9f2230;font-weight:700">لتشغيل نموذج التواصل يجب تفعيل JavaScript في المتصفح، أو تواصل معنا مباشرة عبر الهاتف أو البريد الإلكتروني.<br><span dir="ltr">To use the contact form, please enable JavaScript — or contact us directly by phone or email.</span></p>
+  <p style="text-align:center;padding:14px;background:#fdf3f0;color:#9f2230;font-weight:700">لتشغيل نموذج التواصل يجب تفعيل JavaScript في المتصفح، أو تواصل معنا مباشرة عبر الهاتف أو البريد الإلكتروني.<br><span dir="ltr">To use the contact form, please enable JavaScript, or contact us directly by phone or email.</span></p>
 </noscript>
 
 <script>
@@ -883,8 +857,8 @@ html:not(.js) .jack{display:none}
   var M = {
     sending:   { ar: "جارٍ الإرسال…", en: "Sending…" },
     check:     { ar: "⚠️ يرجى التحقق من الحقول التالية: ", en: "⚠️ Please check the following fields: " },
-    noteLen:   { ar: " — تفاصيل المشروع (10 أحرف على الأقل)", en: " — Project details (at least 10 characters)" },
-    ok:        { ar: "✅ تم إرسال رسالتك بنجاح، شكرًا لتواصلك معنا!", en: "✅ Your message was sent successfully — thank you for contacting us!" },
+    noteLen:   { ar: ". تفاصيل المشروع: 10 أحرف على الأقل", en: ". Project details need at least 10 characters" },
+    ok:        { ar: "✅ تم إرسال رسالتك بنجاح، شكرًا لتواصلك معنا!", en: "✅ Your message was sent successfully. Thank you for contacting us!" },
     warn:      { ar: "⚠️ تم استلام رسالتك، لكن بعض العناوين لم تصلها حاليًا (", en: "⚠️ Your message was received, but some addresses are currently unreachable (" },
     warnShort: { ar: "✅ تم استلام رسالتك وسنتواصل معك في أقرب وقت.", en: "✅ Your message was received and we will contact you shortly." },
     fbHint:    { ar: "يمكنك إرسال طلبك الآن بإحدى الطريقتين التاليتين (بياناتك محفوظة في النموذج):", en: "You can send your request right now in one of these ways (your details are kept in the form):" },
