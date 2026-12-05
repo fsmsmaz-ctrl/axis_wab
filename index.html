@@ -531,7 +531,7 @@ html.fx .svc-num::after{content:attr(data-n);position:absolute;top:0;inset-inlin
 
 /* ================== تفاعل الماوس (للمؤشر الدقيق فقط) ================== */
 .hero-btns .btn svg{transition:transform .22s var(--ease-out)}
-.menu-ink,.cur{display:none}
+.menu-ink{display:none}
 @media (hover:hover) and (pointer:fine){
   .hero-btns .btn-primary:hover svg{transform:translate(-4px,-3px)}
   html[dir="ltr"] .hero-btns .btn-primary:hover svg{transform:translate(4px,-3px)}
@@ -545,11 +545,6 @@ html.fx .svc-num::after{content:attr(data-n);position:absolute;top:0;inset-inlin
   html.mouse .work::before,html.mouse .why-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#d2a76b,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .25s ease;pointer-events:none}
   html.mouse .work:hover::before,html.mouse .why-card:hover::before{opacity:1}
 
-  /* حلقة ذهبية تلاحق المؤشر */
-  html.mouse .cur{display:block;position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid #ba9c4f;pointer-events:none;z-index:200;opacity:0;scale:1;transition:opacity .2s ease,scale .25s var(--ease-out),background-color .2s ease}
-  html.mouse .cur.on{opacity:.8}
-  html.mouse .cur.over{scale:1.55;background:rgba(210,167,107,.16)}
-  html.mouse .cur.down{scale:.8}
 }
 /* خط القائمة ينزلق بين الروابط */
 @media (min-width:921px){
@@ -560,7 +555,7 @@ html.fx .svc-num::after{content:attr(data-n);position:absolute;top:0;inset-inlin
   html.fx .menu-ink.glide{transition:transform .28s var(--ease-in-out),opacity .2s ease}
 }
 @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}}
-@media print{.cur,.menu-ink{display:none!important}.svc-num{color:#a07c3a!important}.svc-num::after{content:none!important}}
+@media print{.menu-ink{display:none!important}.svc-num{color:#a07c3a!important}.svc-num::after{content:none!important}}
 </style>
 </head>
 <body>
@@ -1454,24 +1449,6 @@ html.fx .svc-num::after{content:attr(data-n);position:absolute;top:0;inset-inlin
     }, { passive: true });
   });
 
-  /* الحلقة الملاحقة */
-  var cur = document.createElement("div");
-  cur.className = "cur";
-  cur.setAttribute("aria-hidden", "true");
-  document.body.appendChild(cur);
-  var ring = spring(420, 34, function (x) { cur.style.transform = "translate3d(" + x[0] + "px," + x[1] + "px,0)"; }, 2);
-  var seenPointer = false;
-  document.addEventListener("pointermove", function (e) {
-    if (e.pointerType !== "mouse") { cur.classList.remove("on"); return; }
-    if (!seenPointer) { seenPointer = true; ring.jump(e.clientX, e.clientY); } else ring.to(e.clientX, e.clientY);
-    var t = e.target.closest ? e.target : null;
-    var quiet = t && t.closest("input, textarea, select, .jack-stage");
-    cur.classList.toggle("on", !quiet);
-    cur.classList.toggle("over", !!(t && t.closest("a, button")));
-  }, { passive: true });
-  document.addEventListener("pointerdown", function () { cur.classList.add("down"); });
-  document.addEventListener("pointerup", function () { cur.classList.remove("down"); });
-  root.addEventListener("mouseleave", function () { cur.classList.remove("on"); seenPointer = false; });
 })();
 </script>
 <script src="/assets/jacking.js?v=2" defer></script>
