@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 # محور — AXIS Infrastructure & Engineering Solutions | Muscat, Oman
+
+Sitemap: https://axiswab.vercel.app/sitemap.xml

@@ -16,8 +16,32 @@
 <meta property="og:image" content="https://axiswab.vercel.app/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:url" content="https://axiswab.vercel.app/">
+<!-- ✏️ عند ربط الدومين: غيّر og:url و canonical وبيانات JSON-LD و sitemap.xml و robots.txt إلى الدومين الجديد -->
+<link rel="canonical" href="https://axiswab.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2a1a0c">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "محور للبنية التحتية والحلول الهندسية",
+  "alternateName": "AXIS Infrastructure & Engineering Solutions",
+  "url": "https://axiswab.vercel.app/",
+  "logo": "https://axiswab.vercel.app/assets/logo-header.webp",
+  "image": "https://axiswab.vercel.app/assets/og-image.png",
+  "description": "شركة عُمانية متخصصة في الدفع النفقي (Pipe Jacking) والحفر الأفقي الموجه (HDD) والميكروتنلينغ والحفر اللولبي وأنابيب Steel Casing.",
+  "telephone": "+96898833765",
+  "email": "mohammed@axisinfraengg.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Muscat",
+    "addressCountry": "OM"
+  },
+  "areaServed": { "@type": "Country", "name": "Oman" },
+  "founder": { "@type": "Person", "name": "محمد بن سرور الزيدي" }
+}
+</script>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preload" as="image" href="/assets/hero.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -698,7 +722,7 @@ html[dir="ltr"] .work::after{transform-origin:left}
 </button>
 
 <noscript>
-  <p style="text-align:center;padding:14px;background:#fdf3f0;color:#9f2230;font-weight:700">لتشغيل نموذج التواصل يجب تفعيل JavaScript في المتصفح، أو تواصل معنا مباشرة عبر الهاتف أو البريد الإلكتروني.</p>
+  <p style="text-align:center;padding:14px;background:#fdf3f0;color:#9f2230;font-weight:700">لتشغيل نموذج التواصل يجب تفعيل JavaScript في المتصفح، أو تواصل معنا مباشرة عبر الهاتف أو البريد الإلكتروني.<br><span dir="ltr">To use the contact form, please enable JavaScript — or contact us directly by phone or email.</span></p>
 </noscript>
 
 <script>
@@ -968,6 +992,11 @@ html[dir="ltr"] .work::after{transform-origin:left}
       submitBtn.disabled = false;
       submitBtn.classList.remove("loading");
       submitBtn.innerHTML = btnContent;
+      /* إعادة نص الزر باللغة الحالية (قد تكون تغيّرت بعد تحميل الصفحة) */
+      submitBtn.querySelectorAll("[data-ar]").forEach(function (el) {
+        var v = el.getAttribute("data-" + LANG);
+        if (v) el.innerHTML = v;
+      });
       var okList = results.filter(function (r) { return r.ok; });
       var badList = results.filter(function (r) { return !r.ok; });
 
