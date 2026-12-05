@@ -733,7 +733,7 @@ function hairline(figure) {
 
 (function () {
 /**
- * Jacking: a launch pit with a thrust wall and two hydraulic rams pushing a
+ * Jacking, under a street: a launch pit with a thrust wall and two hydraulic rams pushing a
  * string of casing pipes, led by a cutter head, into the ground under a road.
  * The pointer's x sets how far the string has advanced; it follows on a spring.
  * The pipe crossing the ground face is bright and goes to the read-out; its
@@ -751,8 +751,8 @@ function mount({ stage, svg, read }, value) {
   const bag = disposer();
   let stroke = value;
 
-  const C = Cam(45, 0.5, 1.2);
-  fit(C, [[-4, -42, -8], [END, -42, -8], [-4, 28, -8], [END, 28, -8], [0, -22, 40], [E, -40, 68], [END, -40, 52]], 200, 166);
+  const C = Cam(45, 0.5, 1.12);
+  fit(C, [[-4, -42, -8], [END, -42, -8], [-4, 28, -8], [END, 28, -8], [0, -22, 40], [E, -66, 69], [215, -66, 90], [281, -44, 111], [END, -66, -8], [END, 20, 66]], 200, 166);
   const P = proj(C), front = facing(C);
   const g = mk("g", {}, svg);
 
@@ -765,21 +765,17 @@ function mount({ stage, svg, read }, value) {
   }
   const line = (a, b, cls) => mk("path", { d: seg(P(...a), P(...b)), class: cls }, g);
 
-  // ground slab, then the pit's sheet-pile back wall with its ribs
+  // the ground behind the street, ground slab, then the pit's
+  box(E, -66, END, -36, -8, 0, 3, 1.2);
+  // sheet-pile back wall with its ribs
   box(-4, -42, END, 28, -8, 0, 5, 1.6);
   box(0, -40, E, -34, 0, 24, 2, 1);
   for (let x = 14; x < E - 6; x += 16) line([x, -34, 2], [x, -34, 22], "nf lo");
 
-  // the soil cut under the road, its strata, and the road with its lane marks
-  box(E, -40, END, -20, 0, 46, 3, 1.4);
-  for (const z of [15, 31]) line([E + 4, -20, z], [END - 4, -20, z], "nf lo dash");
-  for (const [x, z] of [[208, 8], [236, 23], [268, 9], [222, 39], [276, 38], [252, 6]]) place(mk("circle", { r: 1.2, class: "dot off" }, g), P(x, -20, z));
-  box(E - 3, -40, END, -18, 46, 52, 2, 1.2);
-  for (let x = E + 3; x < END - 10; x += 18) line([x, -22, 52], [x + 9, -22, 52], "nf");
-  // a car on the road
-  box(222, -37, 256, -26, 55, 61, 4, 1.2);
-  box(231, -36, 247, -27, 61, 67, 3, 1.2);
-  for (const x of [229, 249]) place(mk("circle", { r: 2.6, class: "dot off" }, g), P(x, -26, 55));
+  // the cut face of the soil behind the tunnel, with its strata and stones
+  box(E, -66, END, -20, 0, 56, 3, 1.4);
+  for (const z of [17, 37]) line([E + 4, -20, z], [END - 4, -20, z], "nf lo dash");
+  for (const [x, z] of [[208, 8], [236, 47], [268, 9], [222, 27], [276, 46], [252, 6]]) place(mk("circle", { r: 1.2, class: "dot off" }, g), P(x, -20, z));
 
   // guide rails, then the thrust wall the rams push against
   box(12, -11, E - 2, -8, 0, 3, 1, 0.6);
@@ -812,6 +808,25 @@ function mount({ stage, svg, read }, value) {
   }
   const head = tube(0, R + 1.5, 2);
   const cutter = mk("path", { class: "nf" }, head.grp), hub = mk("path", {}, head.grp);
+
+  // the ground over the pipe, and the street crossing it
+  box(E, -66, END, 20, 56, 66, 3, 1.4);
+  line([E + 4, 20, 61], [END - 4, 20, 61], "nf lo dash");
+  for (const [x, z] of [[204, 59], [231, 63], [259, 59], [280, 63]]) place(mk("circle", { r: 1.2, class: "dot off" }, g), P(x, 20, z));
+  box(206, -66, 270, 20, 66, 69, 1.5, 0.8);
+  for (const x of [211, 265]) line([x, -64, 69], [x, 18, 69], "nf sil");
+  for (let y = -61; y < 12; y += 15) line([238, y, 69], [238, y + 8, 69], "nf sil");
+  /** A car heading along the street: wheels, body, cabin. */
+  function car(x0, y0) {
+    box(x0, y0, x0 + 17, y0 + 33, 72, 80, 4, 1.2);
+    box(x0 + 1.5, y0 + 8, x0 + 15.5, y0 + 24, 80, 88, 4, 1.2);
+    for (const y of [y0 + 7, y0 + 26]) place(mk("circle", { r: 3.2, class: "dot m" }, g), P(x0 + 17, y, 72));
+  }
+  car(215, -56);
+  car(244, -22);
+  // a street lamp on the far verge
+  box(278, -44, 281, -41, 66, 108, 1, 0.5);
+  box(265, -44.5, 281, -40.5, 108, 111, 1.5, 0.6);
 
   function draw(a) {
     const rear = REAR + a;
@@ -872,9 +887,9 @@ function mount({ stage, svg, read }, value) {
 
 hairline({
   name: "jacking",
-  means: "A launch pit: two rams push casing pipes behind a cutter head, into the ground under a road.",
+  means: "A launch pit: two rams push casing pipes behind a cutter head, into the ground under a street.",
   rules: [1, 5, 6, 8],
-  range: [36, 56, 72],
+  range: [44, 66, 76],
   tour: [[110, 190], [220, 190], [320, 190], null],
   mount,
 });
