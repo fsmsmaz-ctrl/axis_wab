@@ -124,7 +124,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #8d4a22;outline-offset:2p
 
 /* ================== القسم الرئيسي ================== */
 .hero{background:var(--dark);color:#fff;overflow:hidden;padding-top:152px;padding-bottom:0}
-.hero-wm{position:absolute;inset-inline-end:-60px;top:-30px;height:min(560px,85%);width:auto;opacity:.05;pointer-events:none}
+.hero-wm{position:absolute;inset-inline-end:-60px;top:-30px;height:560px;width:auto;opacity:.05;pointer-events:none}
 .hero .container{position:relative;z-index:1}
 .hero-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(28px,4.5vw,64px);align-items:center}
 .hero h1{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:700;line-height:1.4}
@@ -438,6 +438,129 @@ html:not(.js) .jack{display:none}
 .work .icon svg,.why-card .icon svg{width:30px;height:30px;display:block}
 .icard .icon,.icard .icon.wa{width:28px;height:28px;background:none}
 @media (max-width:560px){.tagstrip .container{column-gap:32px}}
+
+/* ================== تصميم أقوى (نفس الشعار والألوان والخط) ================== */
+.hero h1{font-size:clamp(2.05rem,3.95vw,3.15rem);line-height:1.36}
+@media (min-width:921px){.hero-grid{grid-template-columns:1.12fr 1fr}}
+html[dir="ltr"] .hero h1{font-size:clamp(1.85rem,3.35vw,2.7rem)}
+.hero h1 .l1,.hero h1 .grad{display:block;text-wrap:balance}
+.hero h1 .grad{margin-top:.08em}
+.sec-head{max-width:760px}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.9rem);line-height:1.38}
+.sec-head h2::before{width:56px;height:3px;margin-bottom:18px}
+.sec-head .sub{font-size:1.0625rem}
+.svc{padding-block:36px}
+.svc-num{font-size:3.25rem;min-width:74px;position:relative;align-self:start}
+.svc h3{font-size:1.25rem}
+.work,.why-card{position:relative;isolation:isolate}
+.work{min-height:196px;display:flex;flex-direction:column}
+.work .icon{margin-bottom:auto;padding-bottom:22px}
+.work .icon svg{width:38px;height:38px}
+.why-card .icon svg{width:34px;height:34px}
+@media (max-width:560px){.svc-num{font-size:2.25rem;min-width:46px}.work{min-height:0}}
+
+/* ================== الحركة ================== */
+:root{--ease-in-out:cubic-bezier(.77,0,.175,1)}
+
+/* دخول القسم الرئيسي: العنوان يقود، ثم الصورة معه، ثم الباقي */
+@media screen and (prefers-reduced-motion:no-preference){
+  html:not(.intro-done) .hero-text>h1{animation:none}
+  html:not(.intro-done) .hero h1 .l1{animation:line .8s var(--ease-out) backwards}
+  html:not(.intro-done) .hero h1 .grad{animation:line .8s var(--ease-out) .11s backwards}
+  .hero-text>:nth-child(2){animation-duration:.6s;animation-delay:.24s}
+  .hero-text>:nth-child(3){animation-duration:.6s;animation-delay:.32s}
+  .hero-text>:nth-child(4){animation-name:fade;animation-duration:.7s;animation-delay:.42s}
+  .hero-shot{animation:wipe 1s var(--ease-out) .08s backwards}
+  .hero-shot img{animation:settle-in 1.4s var(--ease-out) .08s backwards}
+  .shot-cap{animation:fade .6s ease .6s backwards}
+  html.intro-done .hero-text>*,html.intro-done .hero-shot,html.intro-done .hero-shot img,html.intro-done .shot-cap{animation:none}
+}
+@keyframes line{from{opacity:0;transform:translateY(.45em);clip-path:inset(0 -6% 100% -6%)}to{clip-path:inset(-20% -6% -25% -6%)}}
+@keyframes wipe{from{clip-path:inset(100% 0 0 0 round 20px)}to{clip-path:inset(0 0 0 0 round 20px)}}
+@keyframes settle-in{from{scale:1.14}}
+@keyframes fade{from{opacity:0}}
+
+/* ظهور الأقسام عند التمرير (يعمل فقط إذا شغّل السكربت الحركة، فلا يختفي محتوى بدونه) */
+@media screen and (prefers-reduced-motion:no-preference){
+  html.fx [data-fx]:not(.seen)>*,html.fx [data-fx="card"]:not(.seen),html.fx [data-fx="ceo"]:not(.seen) .ceo-quote>*{opacity:0}
+  html.fx [data-fx="ceo"]:not(.seen)>*{opacity:1}
+  html.fx [data-fx="card"]:not(.seen)>*{opacity:1}
+  html.fx [data-fx="ceo"]:not(.seen) .ceo-img{opacity:0}
+  html.fx [data-fx="head"] h2::before{transform-origin:right;transition:transform .7s var(--ease-out) .18s}
+  html[dir="ltr"].fx [data-fx="head"] h2::before{transform-origin:left}
+  html.fx [data-fx="head"]:not(.seen) h2::before{transform:scaleX(0)}
+  html.fx .sec-head.center h2::before{transform-origin:center!important}
+  [data-fx="head"].seen h2{animation:line .75s var(--ease-out) backwards}
+  [data-fx="head"].seen .sub{animation:rise .6s var(--ease-out) .14s backwards}
+
+  html.fx [data-fx="svc"]::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:2px;background:var(--sand);opacity:0;pointer-events:none}
+  [data-fx="svc"].seen::after{animation:lay 1.3s var(--ease-in-out) var(--d,0ms) backwards}
+  [data-fx="svc"].seen>:not(.svc-num){animation:rise .65s var(--ease-out) calc(var(--d,0ms) + 90ms) backwards}
+  [data-fx="svc"].seen .svc-num::after{animation:fill .8s var(--ease-in-out) calc(var(--d,0ms) + 220ms) backwards}
+
+  [data-fx="card"].seen{animation:up .7s var(--ease-out) var(--d,0ms) backwards}
+  [data-fx="card"].seen .icon svg *{animation:draw 1.1s var(--ease-in-out) calc(var(--d,0ms) + 180ms) backwards}
+
+  [data-fx="ceo"].seen .ceo-img{animation:wipe-img .95s var(--ease-out) backwards}
+  [data-fx="ceo"].seen .ceo-quote>*{animation:rise .65s var(--ease-out) .16s backwards}
+  [data-fx="ceo"].seen .ceo-quote>:nth-child(3){animation-delay:.25s}
+  [data-fx="ceo"].seen .ceo-quote>:nth-child(4){animation-delay:.33s}
+}
+html[dir="ltr"] [data-fx="svc"]::after{transform-origin:left}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@keyframes lay{0%{opacity:1;clip-path:inset(0 0 0 100%)}60%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:0;clip-path:inset(0 0 0 0)}}
+@keyframes fill{from{clip-path:inset(100% 0 0 0)}}
+@keyframes draw{from{opacity:0;stroke-dasharray:1 1;stroke-dashoffset:1}18%{opacity:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
+@keyframes wipe-img{from{clip-path:inset(100% 0 0 0);transform:translateY(24px)}to{clip-path:inset(-15% -15% -15% -15%)}}
+
+/* أرقام الخدمات: لون باهت يمتلئ بلون الهوية */
+html.fx .svc-num{color:#e2d9bf}
+html.fx .svc-num::after{content:attr(data-n);position:absolute;top:0;inset-inline-start:0;color:#a07c3a}
+
+/* حركة مرتبطة بالتمرير */
+@supports (animation-timeline:view()){
+  @media screen and (prefers-reduced-motion:no-preference){
+    .hero-wm{animation:sink linear both;animation-timeline:scroll(root);animation-range:0 900px}
+    .jack-stage{animation:approach linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    #why{animation:open linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+  }
+}
+@keyframes sink{to{translate:0 150px}}
+@keyframes approach{from{scale:.9}}
+@keyframes open{from{clip-path:inset(0 4.5% 0 4.5% round 32px)}to{clip-path:inset(0 0 0 0 round 0px)}}
+
+/* ================== تفاعل الماوس (للمؤشر الدقيق فقط) ================== */
+.hero-btns .btn svg{transition:transform .22s var(--ease-out)}
+.menu-ink,.cur{display:none}
+@media (hover:hover) and (pointer:fine){
+  .hero-btns .btn-primary:hover svg{transform:translate(-4px,-3px)}
+  html[dir="ltr"] .hero-btns .btn-primary:hover svg{transform:translate(4px,-3px)}
+  .btn-ghost{position:relative;isolation:isolate;overflow:hidden}
+  .btn-ghost::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(247,236,218,.13);transform:scaleX(0);transform-origin:right;transition:transform .25s var(--ease-out)}
+  html[dir="ltr"] .btn-ghost::before{transform-origin:left}
+  .btn-ghost:hover{background:transparent}
+  .btn-ghost:hover::before{transform:scaleX(1)}
+
+  /* ضوء ذهبي على حافة البطاقة يتبع المؤشر */
+  html.mouse .work::before,html.mouse .why-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#d2a76b,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .25s ease;pointer-events:none}
+  html.mouse .work:hover::before,html.mouse .why-card:hover::before{opacity:1}
+
+  /* حلقة ذهبية تلاحق المؤشر */
+  html.mouse .cur{display:block;position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid #ba9c4f;pointer-events:none;z-index:200;opacity:0;scale:1;transition:opacity .2s ease,scale .25s var(--ease-out),background-color .2s ease}
+  html.mouse .cur.on{opacity:.8}
+  html.mouse .cur.over{scale:1.55;background:rgba(210,167,107,.16)}
+  html.mouse .cur.down{scale:.8}
+}
+/* خط القائمة ينزلق بين الروابط */
+@media (min-width:921px){
+  html.fx .menu{position:relative}
+  html.fx .menu a::after{display:none}
+  html.fx .menu-ink{display:block;position:absolute;left:0;bottom:0;width:100px;height:2px;background:var(--grad-gold);transform-origin:left;pointer-events:none;opacity:0}
+  html.fx .menu-ink.on{opacity:1}
+  html.fx .menu-ink.glide{transition:transform .28s var(--ease-in-out),opacity .2s ease}
+}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}}
+@media print{.cur,.menu-ink{display:none!important}.svc-num{color:#a07c3a!important}.svc-num::after{content:none!important}}
 </style>
 </head>
 <body>
@@ -484,7 +607,7 @@ html:not(.js) .jack{display:none}
   <div class="container">
     <div class="hero-grid">
       <div class="hero-text">
-        <h1 data-ar='حلول هندسية متقدمة للبنية التحتية <span class="grad">بدون تعطيل الطرق والخدمات</span>' data-en='Advanced Engineering Solutions for Underground Infrastructure <span class="grad">Without Disrupting Roads &amp; Services</span>'>حلول هندسية متقدمة للبنية التحتية <span class="grad">بدون تعطيل الطرق والخدمات</span></h1>
+        <h1 data-ar='<span class="l1">حلول هندسية متقدمة للبنية التحتية</span> <span class="grad">بدون تعطيل الطرق والخدمات</span>' data-en='<span class="l1">Advanced Engineering Solutions for Underground Infrastructure</span> <span class="grad">Without Disrupting Roads &amp; Services</span>'><span class="l1">حلول هندسية متقدمة للبنية التحتية</span> <span class="grad">بدون تعطيل الطرق والخدمات</span></h1>
         <p class="lead" data-ar="«محور» شركة عُمانية متخصصة في أعمال الدفع النفقي والحفر الأفقي وتركيب خطوط الخدمات تحت الطرق والمنشآت، باستخدام حلول آمنة ودقيقة واقتصادية." data-en="AXIS is an Omani company specializing in pipe jacking, horizontal drilling, and installing service lines beneath roads and structures, with safe, precise, and economical solutions.">«محور» شركة عُمانية متخصصة في أعمال الدفع النفقي والحفر الأفقي وتركيب خطوط الخدمات تحت الطرق والمنشآت، باستخدام حلول آمنة ودقيقة واقتصادية.</p>
         <div class="hero-btns">
           <a href="#contact" class="btn btn-primary"><span data-ar="اطلب عرض سعر" data-en="Request a Quote">اطلب عرض سعر</span>
@@ -512,7 +635,7 @@ html:not(.js) .jack{display:none}
 <!-- ================== من نحن ================== -->
 <section id="about">
   <div class="container">
-    <div class="sec-head reveal">
+    <div class="sec-head">
       <h2 data-ar="محور للبنية التحتية والحلول الهندسية" data-en="AXIS Infrastructure &amp; Engineering Solutions">محور للبنية التحتية والحلول الهندسية</h2>
     </div>
     <div class="about-grid">
@@ -543,7 +666,7 @@ html:not(.js) .jack{display:none}
 <!-- ================== كلمة الرئيس التنفيذي ================== -->
 <section id="ceo">
   <div class="container">
-    <div class="ceo-panel reveal">
+    <div class="ceo-panel">
       <svg class="qmark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
       <div class="ceo-photo"><img class="ceo-img" src="/assets/ceo.webp" width="419" height="630" loading="lazy" decoding="async" data-en-alt="Mohammed bin Suroor Al Zaidi — Founder &amp; CEO of AXIS" alt="محمد بن سرور الزيدي — المؤسس والرئيس التنفيذي، شركة محور"></div>
       <div class="ceo-quote">
@@ -563,7 +686,7 @@ html:not(.js) .jack{display:none}
 <!-- ================== الخدمات ================== -->
 <section id="services" style="background:var(--surface);border-block:1px solid var(--border)">
   <div class="container">
-    <div class="sec-head reveal">
+    <div class="sec-head">
       <h2 data-ar="حلول متكاملة للمشاريع تحت الأرض" data-en="Integrated Solutions for Underground Projects">حلول متكاملة للمشاريع تحت الأرض</h2>
     </div>
     <!-- رسم الدفع النفقي التفاعلي: assets/jacking.js -->
@@ -574,7 +697,7 @@ html:not(.js) .jack{display:none}
       </figcaption>
       <div class="jack-stage" id="jackStage" role="img" aria-label="رسم تفاعلي: مكبسان يدفعان أنابيب الحماية تحت الشارع / Interactive drawing of pipe jacking beneath a street"></div>
     </figure>
-    <div class="svc-list" data-stagger>
+    <div class="svc-list">
       <article class="svc">
         <span class="svc-num">01</span>
         <h3 data-ar="الدفع النفقي للأنابيب" data-en="Pipe Jacking">الدفع النفقي للأنابيب</h3>
@@ -618,11 +741,11 @@ html:not(.js) .jack{display:none}
 <!-- ================== الأعمال ================== -->
 <section id="projects">
   <div class="container">
-    <div class="sec-head center reveal">
+    <div class="sec-head center">
       <h2 data-ar="مجالات الأعمال والمشاريع" data-en="Areas of Work &amp; Projects">مجالات الأعمال والمشاريع</h2>
       <p class="sub" data-ar="نخدم مشاريع البنية التحتية في أربعة مجالات رئيسية." data-en="We serve infrastructure projects across four main areas.">نخدم مشاريع البنية التحتية في أربعة مجالات رئيسية.</p>
     </div>
-    <div class="works-grid" data-stagger>
+    <div class="works-grid">
       <div class="work">
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></div>
         <h3 data-ar="شبكات المياه" data-en="Water Networks">شبكات المياه</h3><small data-ar="Water Networks" data-en="">Water Networks</small>
@@ -653,11 +776,11 @@ html:not(.js) .jack{display:none}
 <!-- ================== المعدات والسلامة ================== -->
 <section class="dark" id="why">
   <div class="container">
-    <div class="sec-head center reveal">
+    <div class="sec-head center">
       <h2 data-ar="معدات متخصصة ومنهجية تنفيذ آمنة" data-en="Specialized Equipment &amp; a Safe Execution Methodology">معدات متخصصة ومنهجية تنفيذ آمنة</h2>
       <p class="sub" data-ar="تعتمد «محور» على أنظمة الدفع الهيدروليكية ومعدات مخصصة لأعمال الدفع النفقي، مع خطط HSE ومنهجيات عمل واضحة لضمان جودة التنفيذ وتقليل المخاطر في الموقع." data-en="AXIS relies on hydraulic jacking systems and purpose-built pipe jacking equipment, with clear HSE plans and work methodologies to ensure execution quality and reduce on-site risks.">تعتمد «محور» على أنظمة الدفع الهيدروليكية ومعدات مخصصة لأعمال الدفع النفقي، مع خطط HSE ومنهجيات عمل واضحة لضمان جودة التنفيذ وتقليل المخاطر في الموقع.</p>
     </div>
-    <div class="why-grid" data-stagger>
+    <div class="why-grid">
       <div class="why-card">
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 8 22 12 18 16"/><polyline points="6 8 2 12 6 16"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div>
         <h3 data-ar="أنظمة الدفع الهيدروليكية" data-en="Hydraulic Power Packs &amp; Jacking Cylinders">أنظمة الدفع الهيدروليكية</h3>
@@ -689,7 +812,7 @@ html:not(.js) .jack{display:none}
 <!-- ================== تواصل معنا ================== -->
 <section id="contact">
   <div class="container">
-    <div class="sec-head reveal">
+    <div class="sec-head">
       <h2 data-ar="ابدأ مشروعك مع محور" data-en="Start Your Project with AXIS">ابدأ مشروعك مع محور</h2>
       <p class="sub" data-ar="أرسل تفاصيل المشروع وسنقوم بدراسة المتطلبات الفنية وتقديم الحل المناسب." data-en="Send us your project details and we will study the technical requirements and propose the suitable solution.">أرسل تفاصيل المشروع وسنقوم بدراسة المتطلبات الفنية وتقديم الحل المناسب.</p>
     </div>
@@ -1191,6 +1314,164 @@ html:not(.js) .jack{display:none}
       }
     });
   });
+})();
+</script>
+<script>
+/* ================== الحركة وتفاعل الماوس ================== */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var mq = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
+  setTimeout(function () { root.classList.add("intro-done"); }, 1800);
+  if (mq("(prefers-reduced-motion: reduce)") || !("IntersectionObserver" in window)) return;
+  var each = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
+
+  /* ---------- الظهور عند التمرير ---------- */
+  var items = [];
+  function mark(sel, kind, delays) {
+    each(sel, function (el, i) {
+      el.setAttribute("data-fx", kind);
+      if (delays) el.style.setProperty("--d", delays[i % delays.length] + "ms");
+      items.push(el);
+    });
+  }
+  var wide = window.innerWidth > 920;
+  mark(".sec-head", "head");
+  mark("#ceo .ceo-panel", "ceo");
+  mark(".svc", "svc", wide ? [0, 110] : [0]);
+  mark(".works-grid .work", "card", window.innerWidth > 1020 ? [0, 100, 180, 240] : [0, 80]);
+  mark(".why-grid .why-card", "card", wide ? [0, 100, 180, 240] : [0]);
+  each(".svc-num", function (n) { n.setAttribute("data-n", n.textContent.trim()); });
+  each(".work .icon svg *, .why-card .icon svg *", function (n) { n.setAttribute("pathLength", "1"); });
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.18, rootMargin: "0px 0px -30px 0px" });
+  root.classList.add("fx");
+  items.forEach(function (el) { io.observe(el); });
+
+  /* ---------- خط القائمة المنزلق ---------- */
+  var menu = document.getElementById("menu");
+  if (menu) {
+    var ink = document.createElement("span");
+    ink.className = "menu-ink";
+    ink.setAttribute("aria-hidden", "true");
+    menu.appendChild(ink);
+    var hovered = null;
+    var place = function () {
+      var a = hovered || menu.querySelector('a[aria-current="true"]');
+      if (!a || window.innerWidth <= 920) { ink.classList.remove("on"); return; }
+      ink.style.transform = "translateX(" + a.offsetLeft + "px) scaleX(" + a.offsetWidth / 100 + ")";
+      if (!ink.classList.contains("on")) {
+        ink.classList.add("on");
+        requestAnimationFrame(function () { ink.classList.add("glide"); });
+      }
+    };
+    each("#menu a", function (a) {
+      a.addEventListener("pointerenter", function () { hovered = a; place(); });
+      a.addEventListener("focus", function () { hovered = a; place(); });
+      a.addEventListener("blur", function () { hovered = null; place(); });
+    });
+    menu.addEventListener("pointerleave", function () { hovered = null; place(); });
+    new MutationObserver(place).observe(menu, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+    new MutationObserver(function () { requestAnimationFrame(place); }).observe(root, { attributes: true, attributeFilter: ["dir"] });
+    window.addEventListener("resize", place);
+    if (document.fonts) document.fonts.ready.then(place);
+    place();
+  }
+
+  /* ---------- الماوس ---------- */
+  if (!mq("(hover: hover) and (pointer: fine)")) return;
+  root.classList.add("mouse");
+
+  /* نابض واحد لكل القيم؛ الحلقة تتوقف تمامًا عند السكون */
+  var springs = [], running = false, last = 0;
+  function spring(k, c, apply, size) {
+    var s = { k: k, c: c, x: [], v: [], t: [], apply: apply };
+    for (var i = 0; i < size; i++) { s.x.push(0); s.v.push(0); s.t.push(0); }
+    s.to = function () { for (var j = 0; j < arguments.length; j++) s.t[j] = arguments[j]; wake(); };
+    s.jump = function () { for (var j = 0; j < arguments.length; j++) { s.x[j] = s.t[j] = arguments[j]; s.v[j] = 0; } wake(); };
+    springs.push(s);
+    return s;
+  }
+  function wake() { if (!running) { running = true; last = 0; requestAnimationFrame(step); } }
+  function step(now) {
+    var dt = Math.min(last ? (now - last) / 1000 : 0.016, 0.032), busy = false;
+    last = now;
+    springs.forEach(function (s) {
+      var moving = false;
+      for (var i = 0; i < s.x.length; i++) {
+        s.v[i] += (s.k * (s.t[i] - s.x[i]) - s.c * s.v[i]) * dt;
+        s.x[i] += s.v[i] * dt;
+        if (Math.abs(s.v[i]) > 0.02 || Math.abs(s.t[i] - s.x[i]) > 0.004) moving = true;
+        else { s.x[i] = s.t[i]; s.v[i] = 0; }
+      }
+      if (moving || !s.rest) s.apply(s.x);
+      s.rest = !moving;
+      if (moving) busy = true;
+    });
+    if (busy) requestAnimationFrame(step); else running = false;
+  }
+
+  /* عمق الصورة الرئيسية */
+  var hero = document.getElementById("home"), shot = hero && hero.querySelector(".hero-shot");
+  if (shot) {
+    var img = shot.querySelector("img"), wm = hero.querySelector(".hero-wm");
+    var tilt = spring(110, 17, function (x) {
+      var on = Math.max(0, x[2]);
+      if (on < 0.001 && !x[0] && !x[1]) { shot.style.transform = img.style.transform = ""; if (wm) wm.style.transform = ""; return; }
+      shot.style.transform = "perspective(1100px) rotateX(" + (-x[1] * 4.5) + "deg) rotateY(" + (x[0] * 6) + "deg)";
+      img.style.transform = "translate3d(" + (-x[0] * 11) + "px," + (-x[1] * 8) + "px,0) scale(" + (1 + on * 0.055) + ")";
+      if (wm) wm.style.transform = "translate3d(" + (-x[0] * 26) + "px," + (-x[1] * 18) + "px,0)";
+    }, 3);
+    var clamp = function (v) { return Math.max(-1, Math.min(1, v)); };
+    hero.addEventListener("pointermove", function (e) {
+      if (!root.classList.contains("intro-done")) return;
+      var r = shot.parentNode.getBoundingClientRect();
+      tilt.to(clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2)), clamp((e.clientY - (r.top + r.height / 2)) / r.height), 1);
+    });
+    hero.addEventListener("pointerleave", function () { tilt.to(0, 0, 0); });
+  }
+
+  /* أزرار تنجذب للمؤشر */
+  each(".hero-btns .btn, .nav-cta .btn", function (b) {
+    var m = spring(220, 19, function (x) { b.style.translate = x[0] || x[1] ? x[0] + "px " + x[1] + "px" : ""; }, 2);
+    b.addEventListener("pointermove", function (e) {
+      var r = b.getBoundingClientRect(), now = m.x;
+      var dx = e.clientX - (r.left - now[0] + r.width / 2), dy = e.clientY - (r.top - now[1] + r.height / 2);
+      m.to(Math.max(-7, Math.min(7, dx * 0.16)), Math.max(-5, Math.min(5, dy * 0.28)));
+    });
+    b.addEventListener("pointerleave", function () { m.to(0, 0); });
+  });
+
+  /* ضوء حافة البطاقات */
+  each(".work, .why-card", function (c) {
+    c.addEventListener("pointermove", function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      c.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+  });
+
+  /* الحلقة الملاحقة */
+  var cur = document.createElement("div");
+  cur.className = "cur";
+  cur.setAttribute("aria-hidden", "true");
+  document.body.appendChild(cur);
+  var ring = spring(420, 34, function (x) { cur.style.transform = "translate3d(" + x[0] + "px," + x[1] + "px,0)"; }, 2);
+  var seenPointer = false;
+  document.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse") { cur.classList.remove("on"); return; }
+    if (!seenPointer) { seenPointer = true; ring.jump(e.clientX, e.clientY); } else ring.to(e.clientX, e.clientY);
+    var t = e.target.closest ? e.target : null;
+    var quiet = t && t.closest("input, textarea, select, .jack-stage");
+    cur.classList.toggle("on", !quiet);
+    cur.classList.toggle("over", !!(t && t.closest("a, button")));
+  }, { passive: true });
+  document.addEventListener("pointerdown", function () { cur.classList.add("down"); });
+  document.addEventListener("pointerup", function () { cur.classList.remove("down"); });
+  root.addEventListener("mouseleave", function () { cur.classList.remove("on"); seenPointer = false; });
 })();
 </script>
 <script src="/assets/jacking.js?v=2" defer></script>
