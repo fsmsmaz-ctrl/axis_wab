@@ -358,6 +358,89 @@ html[dir="ltr"] .work::after{transform-origin:left}
   .reveal{transition:none;opacity:1;transform:none}
   *{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+/* ================== تحسينات عصرية (نفس الهوية: الألوان والخط والمحتوى) ================== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+
+/* حركة محددة وسريعة بدل "كل الخصائص" + استجابة عند الضغط */
+.btn,.lang-btn,.to-top,.socials a{transition:transform .16s var(--ease-out),box-shadow .2s var(--ease-out),background-color .2s ease,color .2s ease,border-color .2s ease,opacity .25s ease,visibility .25s ease}
+.vm,.work,.why-card,.icard{transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out),background-color .25s ease,border-color .25s ease}
+.btn:active,.lang-btn:active,.to-top.show:active,.wa-float.show:active{transform:scale(.97)}
+
+/* عناوين وفقرات بتوزيع أسطر متوازن */
+.sec-head h2{text-wrap:balance}
+.sec-head .sub,.svc p,.why-card p,.vm p{text-wrap:pretty}
+
+/* دخول القسم الرئيسي مرة واحدة عند التحميل */
+@media (prefers-reduced-motion:no-preference){
+  .hero-text>*{animation:rise .6s var(--ease-out) backwards}
+  .hero-text>:nth-child(2){animation-delay:60ms}
+  .hero-text>:nth-child(3){animation-delay:120ms}
+  .hero-text>:nth-child(4){animation-delay:170ms}
+  .hero-text>:nth-child(5){animation-delay:220ms}
+  .hero-shot{animation:shot .8s var(--ease-out) 100ms backwards}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes shot{from{opacity:0;transform:scale(.97)}}
+.js .reveal{transition:opacity .55s var(--ease-out),transform .55s var(--ease-out)}
+
+/* شريط تقدم القراءة الذهبي أسفل الترويسة */
+@supports (animation-timeline:scroll()){
+  .nav::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:2px;background:var(--grad-gold);transform-origin:right;animation:progress linear both;animation-timeline:scroll(root)}
+  html[dir="ltr"] .nav::after{transform-origin:left}
+}
+@keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* تمييز القسم الحالي في القائمة */
+.menu a[aria-current="true"]{color:#fff}
+.menu a[aria-current="true"]::after{transform:scaleX(1)}
+
+/* الخدمات: خط جانبي بلون الهوية */
+.svc::before{content:"";position:absolute;inset-block:22px;inset-inline-start:0;width:3px;border-radius:3px;background:var(--grad-gold);transform:scaleY(0);transition:transform .25s var(--ease-out)}
+.svc:nth-child(even)::before{inset-inline-start:-1px}
+
+/* مجالات الأعمال والقطاعات */
+.work .icon{transition:background-color .25s ease,color .25s ease,transform .25s var(--ease-out)}
+.sector{transition:border-color .2s ease,transform .2s var(--ease-out)}
+
+/* بطاقات المعدات: خط ذهبي علوي */
+.why-card{position:relative;overflow:hidden}
+.why-card::before{content:"";position:absolute;inset-inline:0;top:0;height:2px;background:var(--grad-gold);opacity:0;transition:opacity .25s ease}
+
+/* حقول النموذج */
+.f-field input,.f-field select,.f-field textarea{transition:border-color .15s ease,box-shadow .2s var(--ease-out),background-color .15s ease}
+
+@media (hover:hover) and (pointer:fine){
+  .svc:hover::before{transform:scaleY(1)}
+  .work:hover .icon{background:var(--grad);color:#fff;transform:scale(1.06)}
+  .sector:hover{border-color:var(--sand);transform:translateY(-2px)}
+  .why-card:hover{border-color:rgba(210,167,107,.4)}
+  .why-card:hover::before{opacity:1}
+  .f-field input:hover,.f-field select:hover,.f-field textarea:hover{border-color:#c9bd9c}
+}
+/* على اللمس: لا تبقى البطاقات مرفوعة بعد النقر */
+@media (hover:none){
+  .btn-primary:hover,.btn-ghost:hover,.vm:hover,.work:hover,.why-card:hover,.icard:hover{transform:none}
+}
+
+/* زر واتساب العائم */
+.wa-float{position:fixed;bottom:22px;inset-inline-end:22px;width:52px;height:52px;border-radius:16px;background:#1d7a3d;color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px rgba(20,80,40,.4);z-index:90;opacity:0;visibility:hidden;transform:translateY(12px);transition:transform .2s var(--ease-out),opacity .2s var(--ease-out),visibility .2s}
+.wa-float.show{opacity:1;visibility:visible;transform:none}
+.wa-float svg{width:25px;height:25px}
+.wa-float:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+
+/* قائمة الجوال بخلفية معتمة حتى لا يظهر النص من خلفها */
+@media (max-width:920px){.menu{background:#2a1a0c}}
+
+/* دخول متتابع لروابط قائمة الجوال */
+@media (max-width:920px) and (prefers-reduced-motion:no-preference){
+  .menu.open a{animation:rise .3s var(--ease-out) backwards}
+  .menu.open a:nth-child(2){animation-delay:35ms}
+  .menu.open a:nth-child(3){animation-delay:65ms}
+  .menu.open a:nth-child(4){animation-delay:90ms}
+  .menu.open a:nth-child(5){animation-delay:115ms}
+}
+@media (prefers-reduced-motion:reduce){.nav::after{display:none}}
 </style>
 </head>
 <body>
@@ -414,9 +497,9 @@ html[dir="ltr"] .work::after{transform-origin:left}
           <a href="#services" class="btn btn-ghost" data-ar="استعرض الخدمات" data-en="Explore Our Services">استعرض الخدمات</a>
         </div>
         <div class="hero-facts">
-          <div class="fact reveal"><b>24/7</b><span data-ar="جاهزية تشغيلية" data-en="Operational Readiness">جاهزية تشغيلية</span></div>
-          <div class="fact reveal"><b>HSE</b><span data-ar="سلامة وجودة" data-en="Safety &amp; Quality">سلامة وجودة</span></div>
-          <div class="fact reveal"><b>OMAN</b><span data-ar="خبرة محلية" data-en="Local Expertise">خبرة محلية</span></div>
+          <div class="fact"><b>24/7</b><span data-ar="جاهزية تشغيلية" data-en="Operational Readiness">جاهزية تشغيلية</span></div>
+          <div class="fact"><b>HSE</b><span data-ar="سلامة وجودة" data-en="Safety &amp; Quality">سلامة وجودة</span></div>
+          <div class="fact"><b>OMAN</b><span data-ar="خبرة محلية" data-en="Local Expertise">خبرة محلية</span></div>
         </div>
       </div>
       <figure class="hero-shot">
@@ -727,6 +810,10 @@ html[dir="ltr"] .work::after{transform-origin:left}
   <div class="f-bottom">© <span id="year">2026</span> <span data-ar="محور — AXIS، جميع الحقوق محفوظة" data-en="AXIS Infrastructure &amp; Engineering Solutions | All Rights Reserved">محور — AXIS، جميع الحقوق محفوظة</span></div>
 </footer>
 
+<a class="wa-float" id="waFloat" href="https://wa.me/96898833765" target="_blank" rel="noopener" aria-label="مراسلة واتساب / WhatsApp Us">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+</a>
+
 <button class="to-top" id="toTop" aria-label="العودة إلى الأعلى">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
 </button>
@@ -803,8 +890,11 @@ html[dir="ltr"] .work::after{transform-origin:left}
     LANG = lang;
     if (save !== false) { try { localStorage.setItem("axis-lang", lang); } catch (e) {} }
   }
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (langBtn) langBtn.addEventListener("click", function () {
-    applyLang(LANG === "ar" ? "en" : "ar");
+    var next = LANG === "ar" ? "en" : "ar";
+    if (document.startViewTransition && !calm) document.startViewTransition(function () { applyLang(next); });
+    else applyLang(next);
   });
   applyLang(LANG, false);
 
@@ -861,6 +951,13 @@ html[dir="ltr"] .work::after{transform-origin:left}
       child.style.transitionDelay = (i * 80) + "ms";
     });
   });
+  function settle(el) {
+    var wait = 650 + (parseFloat(el.style.transitionDelay) || 0);
+    setTimeout(function () {
+      el.classList.remove("reveal", "in");
+      el.style.transitionDelay = "";
+    }, wait);
+  }
   var revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -868,6 +965,7 @@ html[dir="ltr"] .work::after{transform-origin:left}
         if (entry.isIntersecting) {
           entry.target.classList.add("in");
           io.unobserve(entry.target);
+          settle(entry.target);
         }
       });
     }, { threshold: 0.14, rootMargin: "0px 0px -40px 0px" });
@@ -875,6 +973,35 @@ html[dir="ltr"] .work::after{transform-origin:left}
   } else {
     revealEls.forEach(function (el) { el.classList.add("in"); });
   }
+
+  /* ================= تمييز القسم الحالي وزر واتساب العائم ================= */
+  var waFloat = document.getElementById("waFloat");
+  var navMap = { home: "home", about: "about", ceo: "about", services: "services", projects: "projects", why: "projects", contact: "contact" };
+  function markSection() {
+    var line = window.innerHeight * 0.4, current = "home";
+    Object.keys(navMap).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= line) current = navMap[id];
+    });
+    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atEnd) current = "contact";
+    document.querySelectorAll("#menu a").forEach(function (a) {
+      if (a.getAttribute("href") === "#" + current) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+    if (waFloat) {
+      var contact = document.getElementById("contact");
+      var inContact = contact && contact.getBoundingClientRect().top < window.innerHeight * 0.75;
+      waFloat.classList.toggle("show", window.scrollY > 600 && !inContact);
+    }
+  }
+  var marking = false;
+  window.addEventListener("scroll", function () {
+    if (marking) return;
+    marking = true;
+    window.requestAnimationFrame(function () { markSection(); marking = false; });
+  }, { passive: true });
+  markSection();
 
   /* ================= السنة الحالية ================= */
   var yearEl = document.getElementById("year");
