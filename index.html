@@ -501,7 +501,7 @@ html[dir="ltr"] .hero h1{font-size:clamp(1.85rem,3.35vw,2.7rem)}
   [data-fx="card"].seen{animation:up .7s var(--ease-out) var(--d,0ms) backwards}
   [data-fx="card"].seen .icon svg *{animation:draw 1.1s var(--ease-in-out) calc(var(--d,0ms) + 180ms) backwards}
 
-  [data-fx="ceo"].seen .ceo-img{animation:wipe-img .95s var(--ease-out) backwards}
+  [data-fx="ceo"].seen .ceo-img{animation:appear 2s ease-in-out backwards}
   [data-fx="ceo"].seen .ceo-quote>*{animation:rise .65s var(--ease-out) .16s backwards}
   [data-fx="ceo"].seen .ceo-quote>:nth-child(3){animation-delay:.25s}
   [data-fx="ceo"].seen .ceo-quote>:nth-child(4){animation-delay:.33s}
@@ -511,7 +511,7 @@ html[dir="ltr"] [data-fx="svc"]::after{transform-origin:left}
 @keyframes lay{0%{opacity:1;clip-path:inset(0 0 0 100%)}60%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:0;clip-path:inset(0 0 0 0)}}
 @keyframes fill{from{clip-path:inset(100% 0 0 0)}}
 @keyframes draw{from{opacity:0;stroke-dasharray:1 1;stroke-dashoffset:1}18%{opacity:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
-@keyframes wipe-img{from{clip-path:inset(100% 0 0 0);transform:translateY(24px)}to{clip-path:inset(-15% -15% -15% -15%)}}
+@keyframes appear{from{opacity:0;filter:drop-shadow(0 20px 34px rgba(20,10,4,.35)) blur(14px)}}
 
 /* أرقام الخدمات: لون باهت يمتلئ بلون الهوية */
 html.fx .svc-num{color:#e2d9bf}
