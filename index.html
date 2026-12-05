@@ -94,7 +94,8 @@ section{padding-block:clamp(64px,9vw,112px);position:relative}
 .btn-ghost{background:transparent;border:1.5px solid rgba(247,236,218,.35);color:#f3e9d4}
 .btn-ghost:hover{background:rgba(247,236,218,.1);transform:translateY(-2px)}
 .btn-sm{padding:10px 20px;font-size:.9375rem;border-radius:10px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid #8d4a22;outline-offset:2px}
+.nav a:focus-visible,.nav button:focus-visible,.hero a:focus-visible,footer a:focus-visible{outline-color:#f0d9a0}
 
 /* ================== الترويسة ================== */
 .nav{position:fixed;inset:0 0 auto 0;z-index:100;background:rgba(42,26,12,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(247,236,218,.1);transition:.3s}
@@ -191,7 +192,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ring);outline-offse
 .svc-num{font-size:2.25rem;font-weight:700;line-height:1;color:var(--gold);opacity:.75;grid-row:span 3;min-width:54px;transition:.3s}
 .svc:hover .svc-num{color:var(--primary);opacity:1}
 .svc h3{font-size:1.125rem;font-weight:700;line-height:1.5}
-.svc-title-en{display:block;font-size:.8125rem;font-weight:700;color:var(--sand);letter-spacing:.06em}
+.svc-title-en{display:block;font-size:.8125rem;font-weight:700;color:#7d6526;letter-spacing:.06em}
 .svc p{color:var(--muted);font-size:1rem}
 
 /* ================== الأعمال ================== */
@@ -245,7 +246,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ring);outline-offse
 .f-field input,.f-field select,.f-field textarea{width:100%;padding:13px 15px;border:1.5px solid #e0d8c2;border-radius:12px;font-family:inherit;font-size:1rem;color:var(--ink);background:#fbf9f2;transition:.2s;outline:none}
 .f-field input:focus,.f-field select:focus,.f-field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--ring);background:#fff}
 .f-field input.invalid,.f-field textarea.invalid,.f-field select.invalid{border-color:#b02a37;box-shadow:0 0 0 4px rgba(176,42,55,.1)}
-.f-field input::placeholder,.f-field textarea::placeholder{color:#b0a68d}
+.f-field input::placeholder,.f-field textarea::placeholder{color:#857a62}
 .f-field textarea{min-height:150px;resize:vertical}
 .f-field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236f5f4b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;padding-left:38px}
 html[dir="ltr"] .f-field select{background-position:right 14px center;padding-left:15px;padding-right:38px}
@@ -422,7 +423,7 @@ html[dir="ltr"] .work::after{transform-origin:left}
 .wa-float{position:fixed;bottom:22px;inset-inline-end:22px;width:52px;height:52px;border-radius:16px;background:#1d7a3d;color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px rgba(20,10,4,.24);z-index:90;opacity:0;visibility:hidden;transform:translateY(12px);transition:transform .2s var(--ease-out),opacity .2s var(--ease-out),visibility .2s}
 .wa-float.show{opacity:1;visibility:visible;transform:none}
 .wa-float svg{width:25px;height:25px}
-.wa-float:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.wa-float:focus-visible{outline:3px solid #8d4a22;outline-offset:2px}
 
 /* قائمة الجوال بخلفية معتمة حتى لا يظهر النص من خلفها */
 @media (max-width:920px){.menu{background:#2a1a0c}}
@@ -445,12 +446,23 @@ html[dir="ltr"] .work::after{transform-origin:left}
 .jack-read{color:#f3d28f;font-weight:700;min-height:1.8em;font-variant-numeric:tabular-nums}
 .jack-stage{width:100%;aspect-ratio:5/4;position:relative;touch-action:pan-y;cursor:ew-resize}
 @media (max-width:920px){.jack{grid-template-columns:1fr}.jack-stage{margin-inline:-8px;width:calc(100% + 16px)}}
+
+/* ================== إصلاحات ================== */
+.menu a,.nav-cta .btn{white-space:nowrap}
+@media (min-width:921px) and (max-width:1000px){.menu{gap:16px}.nav-cta{gap:8px}.nav-cta .btn{padding-inline:14px}}
+/* قائمة الجوال قابلة للتمرير على الشاشات القصيرة (الوضع الأفقي) */
+@media (max-width:920px){.menu{max-height:calc(100vh - 88px);max-height:calc(100dvh - 88px);overflow-y:auto;flex-wrap:nowrap;overscroll-behavior:contain}.menu a{flex:none}}
+@media (max-width:560px){.menu{max-height:calc(100vh - 78px);max-height:calc(100dvh - 78px)}}
+/* بدون جافاسكربت لا يظهر إطار الرسم الفارغ */
+html:not(.js) .jack{display:none}
+/* الطباعة: إظهار كل الأقسام */
+@media print{.js .reveal{opacity:1!important;transform:none!important;transition:none!important}.nav,.wa-float,.to-top{display:none!important}}
 </style>
 </head>
 <body>
 <!--
   دليل التعديل السريع — موقع شركة محور (AXIS)
-  1) الهاتف والواتساب: ابحث عن "96890000000" و"9X XXX XXX" واستبدلها بالرقم الحقيقي.
+  1) الهاتف والواتساب: ابحث عن "96898833765" و"9883 3765" لتغيير الرقم.
   2) البريد الظاهر: ابحث عن "mohammed@axisinfraengg.com".
   3) بريدات استقبال الرسائل: داخل السكربت — قائمة RECIPIENT_EMAILS.
   4) روابط السوشيال ميديا: التذييل — الروابط "#" المؤقتة.
@@ -462,14 +474,14 @@ html[dir="ltr"] .work::after{transform-origin:left}
 <header class="nav" id="navbar">
   <div class="container nav-inner">
     <div class="nav-brand">
-      <a class="logo" href="#home" aria-label="محور AXIS — الرئيسية">
-        <img src="/assets/logo-header.webp" alt="شعار محور — AXIS" width="192" height="110" decoding="async">
+      <a class="logo" href="#home" data-en-aria-label="AXIS — Home" aria-label="محور AXIS — الرئيسية">
+        <img src="/assets/logo-header.webp" data-en-alt="AXIS logo" alt="شعار محور — AXIS" width="192" height="110" decoding="async">
       </a>
-      <a class="cert-link" href="https://veridoc.sme.gov.om/verify?ref=REF-K8smYDhzj2fP" target="_blank" rel="noopener" title="بطاقة مؤسسة صغيرة ومتوسطة موثّقة من هيئة تنمية المؤسسات الصغيرة والمتوسطة (ريادة) — اضغط للتحقق الرسمي" aria-label="موثّق من هيئة ريادة — التحقق من التوثيق الرسمي">
-        <img src="/assets/riyada.webp" alt="شعار هيئة ريادة — SMEs Development Authority" width="396" height="262" decoding="async">
+      <a class="cert-link" href="https://veridoc.sme.gov.om/verify?ref=REF-K8smYDhzj2fP" target="_blank" rel="noopener" data-en-title="Verified SME card from the SMEs Development Authority (Riyada) — click to verify" title="بطاقة مؤسسة صغيرة ومتوسطة موثّقة من هيئة تنمية المؤسسات الصغيرة والمتوسطة (ريادة) — اضغط للتحقق الرسمي" data-en-aria-label="Verified by Riyada — official verification" aria-label="موثّق من هيئة ريادة — التحقق من التوثيق الرسمي">
+        <img src="/assets/riyada.webp" data-en-alt="Riyada — SMEs Development Authority logo" alt="شعار هيئة ريادة — SMEs Development Authority" width="396" height="262" decoding="async">
       </a>
     </div>
-    <nav class="menu" id="menu" aria-label="القائمة الرئيسية">
+    <nav class="menu" id="menu" data-en-aria-label="Main menu" aria-label="القائمة الرئيسية">
       <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
       <a href="#about" data-ar="من نحن" data-en="About Us">من نحن</a>
       <a href="#services" data-ar="خدماتنا" data-en="Our Services">خدماتنا</a>
@@ -507,7 +519,7 @@ html[dir="ltr"] .work::after{transform-origin:left}
         </div>
       </div>
       <figure class="hero-shot">
-        <img src="/assets/hero.webp" width="1000" height="545" fetchpriority="high" decoding="async" alt="عملية الدفع النفقي للأنابيب تحت الطريق — منظومة محور للمشاريع تحت الأرض">
+        <img src="/assets/hero.webp" width="1000" height="545" fetchpriority="high" decoding="async" data-en-alt="Pipe jacking operation beneath a road" alt="عملية الدفع النفقي للأنابيب تحت الطريق — منظومة محور للمشاريع تحت الأرض">
         <figcaption class="shot-cap">
           <span class="cap-k">Pipe Jacking • Trenchless</span>
           <span class="cap-t" data-ar="منظومة الدفع النفقي تحت الطرق والمنشآت" data-en="Pipe Jacking System Beneath Roads &amp; Structures">منظومة الدفع النفقي تحت الطرق والمنشآت</span>
@@ -555,7 +567,7 @@ html[dir="ltr"] .work::after{transform-origin:left}
   <div class="container">
     <div class="ceo-panel reveal">
       <svg class="qmark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
-      <div class="ceo-photo"><img class="ceo-img" src="/assets/ceo.webp" width="419" height="630" loading="lazy" decoding="async" alt="محمد بن سرور الزيدي — المؤسس والرئيس التنفيذي، شركة محور"></div>
+      <div class="ceo-photo"><img class="ceo-img" src="/assets/ceo.webp" width="419" height="630" loading="lazy" decoding="async" data-en-alt="Mohammed bin Suroor Al Zaidi — Founder &amp; CEO of AXIS" alt="محمد بن سرور الزيدي — المؤسس والرئيس التنفيذي، شركة محور"></div>
       <div class="ceo-quote">
         <span class="ceo-label" data-ar="كلمة الرئيس التنفيذي" data-en="CEO's Message">كلمة الرئيس التنفيذي</span>
         <p data-ar="أسسنا شركة محور للبنية التحتية والحلول الهندسية برؤية طموحة لتقديم حلول هندسية مبتكرة ومتخصصة في مجال الحفر النفقي، ترتكز على الجودة والكفاءة والسلامة." data-en="We established AXIS Infrastructure &amp; Engineering Solutions with an ambitious vision to deliver innovative and specialized trenchless engineering solutions built on quality, efficiency, and safety.">أسسنا شركة محور للبنية التحتية والحلول الهندسية برؤية طموحة لتقديم حلول هندسية مبتكرة ومتخصصة في مجال الحفر النفقي، ترتكز على الجودة والكفاءة والسلامة.</p>
@@ -740,11 +752,11 @@ html[dir="ltr"] .work::after{transform-origin:left}
           <div class="f-row">
             <div class="f-field">
               <label for="fullName" data-ar="الاسم الكامل <span class='star'>*</span>" data-en="Full Name <span class='star'>*</span>">الاسم الكامل <span class="star">*</span></label>
-              <input id="fullName" name="full_name" type="text" maxlength="80" data-ar-ph="مثال: محمد عبدالله" data-en-ph="e.g. Mohammed Abdullah" placeholder="مثال: محمد عبدالله" autocomplete="name">
+              <input id="fullName" aria-required="true" name="full_name" type="text" maxlength="80" data-ar-ph="مثال: محمد عبدالله" data-en-ph="e.g. Mohammed Abdullah" placeholder="مثال: محمد عبدالله" autocomplete="name">
             </div>
             <div class="f-field">
               <label for="phone" data-ar="رقم الجوال / واتساب <span class='star'>*</span>" data-en="Mobile / WhatsApp <span class='star'>*</span>">رقم الجوال / واتساب <span class="star">*</span></label>
-              <input id="phone" name="phone" type="tel" inputmode="tel" maxlength="30" class="ltr" placeholder="+968 9X XXX XXX" autocomplete="tel">
+              <input id="phone" aria-required="true" name="phone" type="tel" inputmode="tel" maxlength="30" class="ltr" placeholder="+968 9X XXX XXX" autocomplete="tel">
             </div>
           </div>
           <div class="f-row">
@@ -763,14 +775,14 @@ html[dir="ltr"] .work::after{transform-origin:left}
           </div>
           <div class="f-field">
             <label for="message" data-ar="تفاصيل المشروع <span class='star'>*</span>" data-en="Project Details <span class='star'>*</span>">تفاصيل المشروع <span class="star">*</span></label>
-            <textarea id="message" name="message" maxlength="2000" data-ar-ph="اكتب تفاصيل مشروعك هنا…" data-en-ph="Write your project details here…" placeholder="اكتب تفاصيل مشروعك هنا…"></textarea>
+            <textarea id="message" aria-required="true" name="message" maxlength="2000" data-ar-ph="اكتب تفاصيل مشروعك هنا…" data-en-ph="Write your project details here…" placeholder="اكتب تفاصيل مشروعك هنا…"></textarea>
           </div>
           <button type="submit" class="btn btn-primary submit" id="submitBtn">
             <span class="spin" aria-hidden="true"></span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
             <span data-ar="إرسال الطلب" data-en="Send Request">إرسال الطلب</span>
           </button>
-          <div class="status" id="formStatus" role="alert" aria-live="polite"></div>
+          <div class="status" id="formStatus" role="alert"></div>
           <p class="privacy">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <span data-ar="بياناتك سرية ولن تُستخدم إلا للتواصل معك." data-en="Your data is confidential and will only be used to contact you.">بياناتك سرية ولن تُستخدم إلا للتواصل معك.</span>
@@ -787,16 +799,16 @@ html[dir="ltr"] .work::after{transform-origin:left}
   <div class="container">
     <div class="f-grid">
       <div class="f-about">
-        <a class="f-logo" href="#home" aria-label="محور AXIS — الرئيسية">
-          <img src="/assets/logo-footer.webp" width="364" height="210" loading="lazy" decoding="async" alt="شعار محور — AXIS لحلول البنية التحتية والحلول الهندسية">
+        <a class="f-logo" href="#home" data-en-aria-label="AXIS — Home" aria-label="محور AXIS — الرئيسية">
+          <img src="/assets/logo-footer.webp" width="364" height="210" loading="lazy" decoding="async" data-en-alt="AXIS Infrastructure &amp; Engineering Solutions logo" alt="شعار محور — AXIS لحلول البنية التحتية والحلول الهندسية">
         </a>
         <p data-ar="شركة عُمانية متخصصة في تنفيذ حلول البنية التحتية تحت الأرض بتقنيات الدفع النفقي والحفر الأفقي والميكروتنلينغ — لمشاريع المياه والصرف الصحي والكهرباء والاتصالات والطرق." data-en="An Omani company specialized in underground infrastructure solutions using pipe jacking, horizontal drilling, and microtunneling — serving water, sewerage, electricity, telecommunications, and road projects.">شركة عُمانية متخصصة في تنفيذ حلول البنية التحتية تحت الأرض بتقنيات الدفع النفقي والحفر الأفقي والميكروتنلينغ — لمشاريع المياه والصرف الصحي والكهرباء والاتصالات والطرق.</p>
         <span class="f-tag">Pipe Jacking • HDD • Microtunneling</span>
         <!-- ✏️ أيقونات السوشيال مخفية مؤقتًا: ضع الروابط الحقيقية بدل "#" ثم احذف كلمة hidden -->
         <div class="socials" hidden>
-          <a href="#" aria-label="تويتر / X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
-          <a href="#" aria-label="إنستغرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
-          <a href="#" aria-label="لينكدإن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" data-en-aria-label="Twitter / X" aria-label="تويتر / X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+          <a href="#" data-en-aria-label="Instagram" aria-label="إنستغرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+          <a href="#" data-en-aria-label="LinkedIn" aria-label="لينكدإن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
         </div>
       </div>
       <div class="f-col">
@@ -826,7 +838,7 @@ html[dir="ltr"] .work::after{transform-origin:left}
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
 </a>
 
-<button class="to-top" id="toTop" aria-label="العودة إلى الأعلى">
+<button class="to-top" id="toTop" data-en-aria-label="Back to top" aria-label="العودة إلى الأعلى">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
 </button>
 
@@ -857,6 +869,13 @@ html[dir="ltr"] .work::after{transform-origin:left}
 
   /* ================= نظام اللغتين (عربي / إنجليزي) ================= */
   var langBtn = document.getElementById("langBtn");
+  var lastStatus = null;
+  function renderStatus() {
+    var box = document.getElementById("formStatus");
+    if (!box || !lastStatus) return;
+    box.className = "status show " + lastStatus.type;
+    box.innerHTML = lastStatus.build();
+  }
   var TITLES = {
     ar: "محور | AXIS — لحلول البنية التحتية والحلول الهندسية",
     en: "AXIS | Infrastructure & Engineering Solutions — Trenchless Technology, Oman"
@@ -898,8 +917,18 @@ html[dir="ltr"] .work::after{transform-origin:left}
       var v = el.getAttribute("data-" + lang + "-ph");
       if (v !== null) el.setAttribute("placeholder", v);
     });
+    /* وصف الصور والأزرار: النص العربي يُحفظ مرة واحدة ثم يُبدَّل */
+    ["aria-label", "alt", "title"].forEach(function (attr) {
+      document.querySelectorAll("[data-en-" + attr + "]").forEach(function (el) {
+        var keep = "data-ar-" + attr;
+        if (!el.hasAttribute(keep)) el.setAttribute(keep, el.getAttribute(attr) || "");
+        el.setAttribute(attr, el.getAttribute("data-" + lang + "-" + attr));
+      });
+    });
     if (langBtn) langBtn.textContent = (lang === "ar") ? "EN" : "عربي";
     LANG = lang;
+    labelBurger();
+    renderStatus(); /* رسالة النموذج الظاهرة تتبع اللغة */
     if (save !== false) { try { localStorage.setItem("axis-lang", lang); } catch (e) {} }
   }
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -913,25 +942,35 @@ html[dir="ltr"] .work::after{transform-origin:left}
   /* ================= القائمة على الجوال ================= */
   var burger = document.getElementById("burger");
   var menu = document.getElementById("menu");
-  if (burger && menu) burger.addEventListener("click", function () {
-    var open = menu.classList.toggle("open");
+  function labelBurger() {
+    var b = document.getElementById("burger");
+    if (!b) return;
+    var open = b.getAttribute("aria-expanded") === "true";
+    b.setAttribute("aria-label", LANG === "ar" ? (open ? "إغلاق القائمة" : "فتح القائمة") : (open ? "Close menu" : "Open menu"));
+  }
+  function setMenu(open) {
+    if (!burger || !menu) return;
+    menu.classList.toggle("open", open);
     burger.classList.toggle("open", open);
     burger.setAttribute("aria-expanded", open ? "true" : "false");
-  });
+    labelBurger();
+  }
+  function menuIsOpen() { return !!menu && menu.classList.contains("open"); }
+  if (burger) burger.addEventListener("click", function () { setMenu(!menuIsOpen()); });
   if (menu) menu.querySelectorAll("a").forEach(function (a) {
-    a.addEventListener("click", function () {
-      menu.classList.remove("open");
-      burger.classList.remove("open");
-      burger.setAttribute("aria-expanded", "false");
-    });
+    a.addEventListener("click", function () { setMenu(false); });
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && menu && menu.classList.contains("open")) {
-      menu.classList.remove("open");
-      burger.classList.remove("open");
-      burger.setAttribute("aria-expanded", "false");
-    }
+    if (e.key === "Escape" && menuIsOpen()) { setMenu(false); burger.focus(); }
   });
+  /* إغلاق القائمة عند الضغط خارجها أو عند توسيع الشاشة */
+  document.addEventListener("click", function (e) {
+    if (menuIsOpen() && !menu.contains(e.target) && !burger.contains(e.target)) setMenu(false);
+  });
+  window.addEventListener("resize", function () {
+    if (menuIsOpen() && window.innerWidth > 920) setMenu(false);
+  });
+  labelBurger();
 
   /* ================= الترويسة وزر الأعلى ================= */
   var navbar = document.getElementById("navbar");
@@ -1026,39 +1065,52 @@ html[dir="ltr"] .work::after{transform-origin:left}
   if (!form || !statusBox || !submitBtn) return; /* حماية: لا ينهار السكربت إن غاب النموذج */
   var btnContent = submitBtn.innerHTML;
 
-  function setStatus(type, html) {
-    statusBox.className = "status show " + type;
-    statusBox.innerHTML = html;
+  function setStatus(type, build) {
+    lastStatus = { type: type, build: build };
+    renderStatus();
   }
   function clearStatus() {
+    lastStatus = null;
     statusBox.className = "status";
     statusBox.innerHTML = "";
   }
   var WA_NUMBER = "96898833765";
   var MAIL_TO = RECIPIENT_EMAILS[0];
+  function topicLabel() {
+    var sel = document.getElementById("topic");
+    return sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : "";
+  }
   function plainText(p) {
     return [
       (LANG === "ar" ? "طلب جديد من موقع محور" : "New request from the AXIS website"),
       (LANG === "ar" ? "الاسم: " : "Name: ") + p.name,
       (LANG === "ar" ? "الجوال: " : "Phone: ") + p.phone,
-      (LANG === "ar" ? "البريد: " : "Email: ") + p.email,
-      (LANG === "ar" ? "نوع الطلب: " : "Type: ") + p.topic,
+      (LANG === "ar" ? "البريد: " : "Email: ") + (p._replyto || (LANG === "ar" ? "لم يُدخل" : "Not provided")),
+      (LANG === "ar" ? "نوع الطلب: " : "Type: ") + p.topicShown(),
       (LANG === "ar" ? "التفاصيل: " : "Details: ") + p.message
     ].join("\n");
   }
   function fallbackHtml(p) {
     var txt = plainText(p);
     var wa = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(txt);
-    var ml = "mailto:" + MAIL_TO + "?subject=" + encodeURIComponent(p._subject) + "&body=" + encodeURIComponent(txt);
+    var ml = "mailto:" + MAIL_TO + "?subject=" + encodeURIComponent(LANG === "ar" ? p._subject : "New request from the AXIS website — " + p.topicShown() + " | " + p.name) + "&body=" + encodeURIComponent(txt);
     return "<small>" + M.fbHint[LANG] + "</small>" +
       '<span class="fb-actions"><a class="btn btn-sm fb-wa" href="' + wa + '" target="_blank" rel="noopener">' + M.fbWa[LANG] + '</a>' +
       '<a class="btn btn-primary btn-sm" href="' + ml + '">' + M.fbMail[LANG] + '</a></span>';
   }
   function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
-  function validPhone(v) { return /^[+()\d][\d\s\-()]{6,}$/.test(v); }
+  /* يقبل الأرقام العربية (٠-٩) والفارسية ويحوّلها إلى 0-9 */
+  function latinDigits(v) {
+    return v.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) & 15); });
+  }
+  function validPhone(v) {
+    var digits = v.replace(/\D/g, "").length;
+    return /^\+?[\d\s\-().]+$/.test(v) && digits >= 7 && digits <= 15;
+  }
 
   form.addEventListener("input", function (e) {
     if (e.target.classList) e.target.classList.remove("invalid");
+    if (e.target.removeAttribute) e.target.removeAttribute("aria-invalid");
     if (statusBox.classList.contains("err")) clearStatus();
   });
 
@@ -1074,10 +1126,9 @@ html[dir="ltr"] .work::after{transform-origin:left}
 
     var fd = new FormData(form);
     function val(k) { var v = fd.get(k); return v ? String(v).trim() : ""; }
-    var sep = (LANG === "ar") ? "، " : ", ";
 
     var name = val("full_name");
-    var phone = val("phone");
+    var phone = latinDigits(val("phone")).trim();
     var email = val("email");
     var message = val("message");
     var topicSelect = document.getElementById("topic");
@@ -1085,19 +1136,22 @@ html[dir="ltr"] .work::after{transform-origin:left}
 
     /* التحقق من الحقول المطلوبة */
     var invalid = [];
-    if (name.length < 2) invalid.push(["full_name", M.fields[LANG].full_name]);
-    if (!validPhone(phone)) invalid.push(["phone", M.fields[LANG].phone]);
-    if (email && !validEmail(email)) invalid.push(["email", M.fields[LANG].email]);
-    if (message.length < 10) invalid.push(["message", M.fields[LANG].message]);
+    if (name.length < 2) invalid.push("full_name");
+    if (!validPhone(phone)) invalid.push("phone");
+    if (email && !validEmail(email)) invalid.push("email");
+    if (message.length < 10) invalid.push("message");
 
+    form.querySelectorAll("[aria-invalid]").forEach(function (el) { el.removeAttribute("aria-invalid"); el.classList.remove("invalid"); });
     if (invalid.length) {
-      invalid.forEach(function (pair) {
-        var el = form.querySelector('[name="' + pair[0] + '"]');
-        if (el) el.classList.add("invalid");
+      invalid.forEach(function (field) {
+        var el = form.querySelector('[name="' + field + '"]');
+        if (el) { el.classList.add("invalid"); el.setAttribute("aria-invalid", "true"); }
       });
-      var names = invalid.map(function (p) { return p[1]; }).join(sep);
-      setStatus("err", M.check[LANG] + names +
-        (message.length < 10 ? M.noteLen[LANG] : ""));
+      var short = message.length < 10;
+      setStatus("err", function () {
+        return M.check[LANG] + invalid.map(function (f) { return M.fields[LANG][f]; }).join(LANG === "ar" ? "، " : ", ") +
+          (short ? M.noteLen[LANG] : "");
+      });
       var firstBad = form.querySelector(".invalid");
       if (firstBad) firstBad.focus();
       return;
@@ -1115,6 +1169,8 @@ html[dir="ltr"] .work::after{transform-origin:left}
       _template: "table",
       _captcha: "false"
     };
+    /* للرسالة البديلة (واتساب/بريد) فقط — غير قابلة للتعداد فلا تُرسل مع النموذج */
+    Object.defineProperty(payload, "topicShown", { value: topicLabel });
 
     /* الإرسال إلى بريد كل موظف (FormSubmit) */
     submitBtn.disabled = true;
@@ -1150,13 +1206,13 @@ html[dir="ltr"] .work::after{transform-origin:left}
       var badList = results.filter(function (r) { return !r.ok; });
 
       if (okList.length === results.length) {
-        setStatus("ok", M.ok[LANG]);
+        setStatus("ok", function () { return M.ok[LANG]; });
         form.reset();
       } else if (okList.length > 0) {
-        setStatus("warn", M.warnShort[LANG]);
+        setStatus("warn", function () { return M.warnShort[LANG]; });
         form.reset();
       } else {
-        setStatus("err", M.err[LANG] + fallbackHtml(payload));
+        setStatus("err", function () { return M.err[LANG] + fallbackHtml(payload); });
         if (window.console) console.warn(M.adminNote.en);
       }
     });
