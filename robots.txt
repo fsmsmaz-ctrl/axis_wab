@@ -3,4 +3,4 @@ Allow: /
 
 # محور — AXIS Infrastructure & Engineering Solutions | Muscat, Oman
 
-Sitemap: https://axiswab.vercel.app/sitemap.xml
+Sitemap: https://www.axisinfr.com/sitemap.xml
