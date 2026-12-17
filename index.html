@@ -955,8 +955,12 @@ html.fx .svc-num::after{content:attr(data-n);position:absolute;top:0;inset-inlin
      3) بديل: إن رغبت ببريد واحد فقط، احذف بقية العناوين.
      ════════════════════════════════════════════════════════════ */
   var RECIPIENT_EMAILS = [
-    "mohammed@axisinfr.com",  // بريد استقبال رسائل النموذج (صاحب الشركة)
-    "fsmsmaz@gmail.com"       // نسخة للبريد الشخصي
+    "mohammed@axisinfr.com"   // بريد استقبال رسائل النموذج (صاحب الشركة) — يُستخدم للبديل mailto
+  ];
+  /* الإرسال عبر Web3Forms: كل مفتاح يرسل إلى بريد صاحبه. المفتاح عام وليس سرًّا.
+     لإضافة مستلم آخر: أنشئ مفتاحًا له من web3forms.com وأضف سطرًا هنا. */
+  var WEB3FORMS_KEYS = [
+    { to: "mohammed@axisinfr.com", key: "30f4351a-cda6-435e-a9d3-1b27b3f1eb90" }
   ];
   var SUBJECT_PREFIX = "رسالة جديدة من موقع محور"; // ✏️ عنوان الرسالة في البريد
 
@@ -1270,20 +1274,30 @@ html.fx .svc-num::after{content:attr(data-n);position:absolute;top:0;inset-inlin
     submitBtn.classList.add("loading");
     submitBtn.innerHTML = '<span class="spin" aria-hidden="true"></span> ' + M.sending[LANG];
 
-    var jobs = RECIPIENT_EMAILS.map(function (to) {
+    var jobs = WEB3FORMS_KEYS.map(function (k) {
       var ctl = (window.AbortController ? new AbortController() : null);
       var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
-      return fetch("https://formsubmit.co/ajax/" + encodeURIComponent(to), {
+      var body = {
+        access_key: k.key,
+        subject: payload._subject,
+        from_name: "موقع محور AXIS",
+        name: name,
+        phone: phone,
+        topic: topic,
+        message: message
+      };
+      if (email) { body.email = email; body.replyto = email; }
+      return fetch("https://api.web3forms.com/submit", {
         method: "POST",
         signal: ctl ? ctl.signal : undefined,
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(body)
       }).then(function (r) {
         clearTimeout(timer);
         return r.json().then(function (j) {
-          return { to: to, ok: r.ok && j && (j.success === "true" || j.success === true) };
-        }).catch(function () { return { to: to, ok: false }; });
-      }).catch(function () { return { to: to, ok: false }; });
+          return { to: k.to, ok: r.ok && j && (j.success === true || j.success === "true") };
+        }).catch(function () { return { to: k.to, ok: false }; });
+      }).catch(function () { clearTimeout(timer); return { to: k.to, ok: false }; });
     });
 
     Promise.all(jobs).then(function (results) {
